@@ -188,8 +188,6 @@ function Portfolio() {
             <div className="relative h-[420px] w-full sm:h-[500px] lg:h-[560px]">
               <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
               <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-mint/10 via-transparent to-transparent" />
-                </Suspense>
-              </div>
 
               {/* Portrait — floating glass frame over the 3D scene */}
               <div className="absolute inset-0 flex items-center justify-center">

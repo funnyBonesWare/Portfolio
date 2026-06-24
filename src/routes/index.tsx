@@ -606,37 +606,48 @@ function WritingSection() {
   );
 }
 
-// ---------- Contact ----------
+// ---------- Hire Me ----------
 
-function ContactSection() {
+function HireMeSection() {
   return (
     <section id="contact" className="mt-24 scroll-mt-24">
-      <PageHeader eyebrow="06 · contact" title="Let's talk" />
+      <PageHeader eyebrow="06 · hire me" title="Hire me" />
 
       <div className="relative overflow-hidden rounded-3xl border border-mint/30 bg-surface p-8 sm:p-14">
         <div className="absolute inset-0 grid-bg opacity-40" />
         <div className="absolute -right-20 -top-20 size-64 rounded-full bg-mint/20 blur-3xl" />
         <div className="relative">
-          <h2 className="max-w-2xl text-balance text-4xl font-medium tracking-tight sm:text-5xl">
-            Have a hard frontend problem?{" "}
-            <span className="text-mint-gradient italic">Let's solve it.</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-mint/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+            <span className="size-1.5 rounded-full bg-mint animate-pulse" />
+            Available · Senior / Staff Frontend
+          </div>
+
+          <h2 className="mt-5 max-w-2xl text-balance text-4xl font-medium tracking-tight sm:text-5xl">
+            Looking for a senior frontend who{" "}
+            <span className="text-mint-gradient italic">ships?</span>
           </h2>
           <p className="mt-5 max-w-xl text-muted-foreground">
-            Currently open to senior / staff frontend roles, architecture consulting, and
-            interesting freelance.
+            6+ years architecting React &amp; TypeScript at scale. Remote (IST-friendly), 2 month{"\u00a0"}notice.
+            Open to senior / staff roles, architecture consulting, and interesting freelance.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${EMAIL}`}
+            <Link
+              to="/hire"
               className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
+            >
+              See the hire page →
+            </Link>
+            <a
+              href={`mailto:${EMAIL}?subject=Senior%20Frontend%20Role`}
+              className="inline-flex items-center gap-2 rounded-lg border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
             >
               {EMAIL} →
             </a>
             <a
               href={resumeAsset.url}
               download="Sahil_Siddiqui_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-lg border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-5 py-3 text-sm font-medium transition-colors hover:border-mint/40"
             >
               Download Resume ↓
             </a>
@@ -684,7 +695,7 @@ function Home() {
       <ProjectsSection />
       <StackSection />
       <WritingSection />
-      <ContactSection />
+      <HireMeSection />
     </>
   );
 }

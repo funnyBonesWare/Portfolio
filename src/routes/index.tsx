@@ -58,6 +58,7 @@ export const Route = createFileRoute("/")({
   }),
   loader: ({ context }) => {
     void context.queryClient.prefetchQuery(mediumPostsQuery);
+    void context.queryClient.prefetchQuery(githubReposQuery);
   },
   component: Home,
 });

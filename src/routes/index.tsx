@@ -1,4 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
+import resumeAsset from "@/assets/resume.pdf.asset.json";
+import { featuredProjects, demoProjects } from "@/data/projects";
+
+const HeroScene = lazy(() => import("@/components/HeroScene"));
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -7,13 +12,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Senior Frontend Developer & JavaScript Architect (6+ years). React, TypeScript, AWS. Delivering scalable, high-performance web applications from Bengaluru.",
+          "Senior Frontend Developer & JavaScript Architect (6+ years). React, TypeScript, AWS. Building scalable, high-performance web apps from Bengaluru.",
       },
       { property: "og:title", content: "Sahil Siddiqui — Senior Frontend Developer" },
       {
         property: "og:description",
         content:
-          "6+ years architecting React/TypeScript apps. 3x build speed, 10MB bundle reduction, 20+ enterprise clients.",
+          "6+ years architecting React/TypeScript apps. Real-time analytics on 1M+ records for 20+ enterprise clients.",
       },
     ],
   }),
@@ -29,10 +34,70 @@ function Tile({
 }) {
   return (
     <div
-      className={`relative rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-mint/40 ${className}`}
+      className={`group relative rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/40 hover:shadow-[0_24px_60px_-30px_oklch(0.82_0.18_165/0.45)] ${className}`}
     >
       {children}
     </div>
+  );
+}
+
+function MetricTile({
+  label,
+  value,
+  suffix,
+  unit,
+  blurb,
+}: {
+  label: string;
+  value: string;
+  suffix?: string;
+  unit?: string;
+  blurb: string;
+}) {
+  return (
+    <Tile className="md:col-span-3">
+      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+        {label}
+      </div>
+      <div className="mt-4 flex items-baseline gap-1.5">
+        <span className="text-6xl font-semibold text-mint">{value}</span>
+        {suffix && <span className="text-3xl font-semibold text-mint">{suffix}</span>}
+        {unit && <span className="text-sm text-muted-foreground">{unit}</span>}
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">{blurb}</p>
+    </Tile>
+  );
+}
+
+function ProjectCard({
+  name,
+  url,
+  language,
+  description,
+}: (typeof featuredProjects)[number]) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      className="group relative flex flex-col rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/40 hover:shadow-[0_24px_60px_-30px_oklch(0.82_0.18_165/0.45)]"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+            {language}
+          </div>
+          <h3 className="mt-2 text-xl font-medium tracking-tight">{name}</h3>
+        </div>
+        <span className="font-mono text-xs text-muted-foreground transition-colors group-hover:text-mint">
+          ↗
+        </span>
+      </div>
+      <p className="mt-4 text-sm text-muted-foreground">{description}</p>
+      <div className="mt-6 font-mono text-[11px] text-muted-foreground/70">
+        github.com/funnyBonesWare/{name.toLowerCase().replace(/\s/g, "")}
+      </div>
+    </a>
   );
 }
 
@@ -49,145 +114,111 @@ function Portfolio() {
               <span className="text-muted-foreground">.dev</span>
             </span>
           </div>
-          <nav className="hidden gap-6 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:flex">
+          <nav className="hidden gap-6 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:flex sm:items-center">
             <a href="#work" className="transition-colors hover:text-mint">Work</a>
             <a href="#projects" className="transition-colors hover:text-mint">Projects</a>
             <a href="#stack" className="transition-colors hover:text-mint">Stack</a>
             <a href="#contact" className="transition-colors hover:text-mint">Contact</a>
+            <a
+              href={resumeAsset.url}
+              download="Sahil_Siddiqui_Resume.pdf"
+              className="inline-flex items-center gap-1.5 rounded-full border border-mint/40 bg-mint/5 px-3 py-1.5 text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+            >
+              Resume ↓
+            </a>
           </nav>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-12 sm:py-20">
-        {/* Hero */}
-        <section className="mb-6">
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/5 px-3 py-1 font-mono text-xs text-mint">
-            <span className="inline-block size-1.5 rounded-full bg-mint live-dot" />
-            Open to Senior / Staff roles
-          </p>
-          <h1 className="max-w-4xl text-balance text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
-            Senior frontend engineer shipping{" "}
-            <span className="text-mint-gradient italic">high-velocity</span> systems
-            from Bengaluru.
-          </h1>
-          <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
-            I'm Sahil — 6+ years architecting React &amp; TypeScript apps. I led the
-            frontend for a real-time EV charging platform now used by{" "}
-            <span className="text-foreground">20+ global operators</span> including
-            Total Energy, Adani, and Toronto Hydro.
-          </p>
-        </section>
-
-        {/* Bento Grid */}
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-6 md:grid-rows-[auto_auto_auto]">
-          {/* Metric tiles */}
-          <Tile className="md:col-span-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Build pipeline
-            </div>
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-6xl font-semibold text-mint">3×</span>
-              <span className="text-sm text-muted-foreground">faster</span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Code splitting, lazy loading, profiler-guided optimization. Build time
-              cut to <span className="text-foreground">1 minute</span>.
-            </p>
-          </Tile>
-
-          <Tile className="md:col-span-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Bundle weight
-            </div>
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-6xl font-semibold text-mint">−10<span className="text-3xl">MB</span></span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Surgical dependency audit and tree-shaking across 30+ shared
-              components.
-            </p>
-          </Tile>
-
-          <Tile className="md:col-span-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Production bugs
-            </div>
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-6xl font-semibold text-mint">−50%</span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Testing culture with React Testing Library &amp; Vitest. Release cycles
-              30% faster.
-            </p>
-          </Tile>
-
-          {/* About */}
-          <Tile className="md:col-span-4 md:row-span-2">
-            <div className="flex h-full flex-col">
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                // about
-              </div>
-              <h2 className="mt-4 text-2xl font-medium tracking-tight sm:text-3xl">
-                JavaScript architect with a bias toward{" "}
-                <span className="text-mint">measurable outcomes</span>.
-              </h2>
-              <p className="mt-5 text-pretty text-muted-foreground">
-                I specialize in React, TypeScript, and modern JS — building
-                component systems that scale, profiling React trees that don't, and
-                shipping production-ready dashboards that handle{" "}
-                <span className="text-foreground">1M+ records</span> in real time.
+        {/* Hero with 3D scene */}
+        <section className="relative">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="relative z-10">
+              <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/5 px-3 py-1 font-mono text-xs text-mint">
+                <span className="inline-block size-1.5 rounded-full bg-mint live-dot" />
+                Open to Senior / Staff roles
               </p>
-              <p className="mt-4 text-pretty text-muted-foreground">
-                I've led small teams (25% faster delivery), championed AI-assisted
-                workflows (Cursor, CodeRabbit) that cut debugging time by 30%, and
-                migrated a Fortune 500 legacy .NET app to React — improving
-                performance by 30% and reducing bug rates by 20%.
+              <h1 className="text-balance text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
+                Senior frontend engineer shipping{" "}
+                <span className="text-mint-gradient italic">high-velocity</span>{" "}
+                systems from Bengaluru.
+              </h1>
+              <p className="mt-6 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
+                I'm Sahil — 6+ years architecting React &amp; TypeScript apps. Led the
+                frontend for a real-time EV charging platform used by{" "}
+                <span className="text-foreground">20+ global operators</span>{" "}
+                including Total Energy, Adani, and Toronto Hydro.
               </p>
-              <div className="mt-auto flex flex-wrap gap-3 pt-6">
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={resumeAsset.url}
+                  download="Sahil_Siddiqui_Resume.pdf"
+                  className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
+                >
+                  Download Resume ↓
+                </a>
                 <a
                   href="mailto:sahilsiddiquihere@gmail.com"
-                  className="inline-flex items-center gap-2 rounded-lg bg-mint px-4 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-mint/40"
                 >
                   Let's talk →
                 </a>
-                <a
-                  href="https://github.com/funnyBonesWare"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-4 py-2.5 text-sm font-medium transition-colors hover:border-mint/40"
-                >
-                  GitHub ↗
-                </a>
               </div>
             </div>
-          </Tile>
 
-          {/* Location card */}
-          <Tile className="md:col-span-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Location
+            {/* 3D Canvas column */}
+            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[520px]">
+              <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
+              <div className="absolute inset-0 [perspective:1200px]">
+                <Suspense
+                  fallback={
+                    <div className="size-full rounded-3xl bg-gradient-to-br from-mint/10 via-transparent to-transparent" />
+                  }
+                >
+                  <HeroScene />
+                </Suspense>
+              </div>
+              {/* Floating chip annotations */}
+              <div className="pointer-events-none absolute left-2 top-6 rounded-lg border border-border bg-surface/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-md">
+                react · ts · webgl
+              </div>
+              <div className="pointer-events-none absolute bottom-4 right-2 rounded-lg border border-mint/30 bg-mint/5 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mint backdrop-blur-md">
+                60 fps render
+              </div>
             </div>
-            <div className="mt-4 text-2xl font-medium">Bengaluru</div>
-            <div className="text-sm text-muted-foreground">India · IST (UTC+5:30)</div>
-            <div className="mt-6 flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="inline-block size-1.5 rounded-full bg-mint live-dot" />
-              <span>Available for remote</span>
-            </div>
-          </Tile>
+          </div>
+        </section>
 
-          {/* Years */}
-          <Tile className="md:col-span-2">
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Experience
-            </div>
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-6xl font-semibold text-mint">6<span className="text-3xl">+</span></span>
-              <span className="text-sm text-muted-foreground">years</span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Shipping React in production since 2019.
-            </p>
-          </Tile>
+        {/* Metric Bento */}
+        <section className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-12">
+          <MetricTile
+            label="Experience"
+            value="6"
+            suffix="+"
+            unit="years"
+            blurb="Shipping React in production since 2019."
+          />
+          <MetricTile
+            label="Enterprise clients"
+            value="20"
+            suffix="+"
+            blurb="Total Energy, Alfanar, Adani, Toronto Hydro — and more on the EV admin platform."
+          />
+          <MetricTile
+            label="Real-time scale"
+            value="1M"
+            suffix="+"
+            unit="records"
+            blurb="Live analytics dashboards built with AG Grid, Chart.js & virtualized rendering."
+          />
+          <MetricTile
+            label="Component system"
+            value="30"
+            suffix="+"
+            unit="components"
+            blurb="Reusable UI architecture in Material-UI, R-Suite and TypeScript."
+          />
         </section>
 
         {/* Work Experience */}
@@ -200,7 +231,7 @@ function Portfolio() {
           </div>
 
           <div className="space-y-4">
-            <article className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <article className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-mint/30 sm:p-8">
               <div className="grid gap-6 md:grid-cols-[180px_1fr]">
                 <div>
                   <div className="font-mono text-xs text-mint">2022 — Present</div>
@@ -215,7 +246,7 @@ function Portfolio() {
                   <ul className="mt-5 space-y-2.5 text-sm text-muted-foreground">
                     <li className="flex gap-3">
                       <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-mint" />
-                      Spearheaded the EV Admin Dashboard now adopted by{" "}
+                      Spearheaded the EV Admin Dashboard adopted by{" "}
                       <span className="text-foreground">20+ Charge Point Operators</span>{" "}
                       (Total Energy, Alfanar, Adani, Toronto Hydro).
                     </li>
@@ -223,13 +254,18 @@ function Portfolio() {
                       <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-mint" />
                       Architected{" "}
                       <span className="text-foreground">30+ reusable components</span>{" "}
-                      with Material-UI, AG Grid, and Chart.js — powering real-time
-                      analytics over 1M+ records.
+                      with Material-UI, AG Grid, and Chart.js — real-time analytics
+                      across 1M+ records.
                     </li>
                     <li className="flex gap-3">
                       <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-mint" />
-                      Mentored a team of 2, driving 25% faster feature delivery and
-                      cutting production bugs by 50%.
+                      Boosted build performance 3× and cut bundle size by 10MB through
+                      code splitting and profiling.
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-mint" />
+                      Mentored a team of 2, drove 25% faster delivery and cut
+                      production bugs by 50%.
                     </li>
                     <li className="flex gap-3">
                       <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-mint" />
@@ -241,7 +277,7 @@ function Portfolio() {
               </div>
             </article>
 
-            <article className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <article className="rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-mint/30 sm:p-8">
               <div className="grid gap-6 md:grid-cols-[180px_1fr]">
                 <div>
                   <div className="font-mono text-xs text-mint">2019 — 2022</div>
@@ -276,124 +312,89 @@ function Portfolio() {
           </div>
         </section>
 
-        {/* Featured Project */}
+        {/* Projects from GitHub */}
         <section id="projects" className="mt-24">
-          <div className="mb-10 flex items-end justify-between">
-            <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-              Featured project
-            </h2>
-            <span className="font-mono text-xs text-muted-foreground">
-              03 / build
-            </span>
+          <div className="mb-10 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
+                Projects
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Selected repos from{" "}
+                <a
+                  href="https://github.com/funnyBonesWare"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-mint hover:underline"
+                >
+                  github.com/funnyBonesWare
+                </a>
+              </p>
+            </div>
+            <span className="font-mono text-xs text-muted-foreground">03 / build</span>
           </div>
 
-          <article className="overflow-hidden rounded-2xl border border-border bg-surface">
-            <div className="relative h-56 grid-bg border-b border-border">
-              <div className="absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-mint/20" />
-              <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
-                    Personal · 2025
-                  </div>
-                  <h3 className="mt-2 text-3xl font-medium tracking-tight">Pixxel</h3>
-                  <p className="text-sm text-muted-foreground">
-                    AI-powered photo editor
-                  </p>
-                </div>
-                <div className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:block">
-                  Next.js 15 · React 19 · Convex · Fabric.js
-                </div>
-              </div>
-            </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {featuredProjects.map((p) => (
+              <ProjectCard key={p.name} {...p} />
+            ))}
+          </div>
 
-            <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-2">
-              <div>
-                <h4 className="font-medium">Full-stack SSR platform</h4>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Next.js 15 + React 19 with dynamic routing, dark mode, parallax
-                  scroll, and Shadcn UI styling.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-medium">Auth & data architecture</h4>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Clerk authentication, Convex backend with custom hooks, protected
-                  routes, and robust schemas for sessions, projects, and plans.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-medium">Fabric.js canvas editor</h4>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Topbar/sidebar UI, undo/redo, auto-save, and core tools — Adjust,
-                  Resize, Crop, Text, Reset — all tied to project APIs.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-medium">AI image tools</h4>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Background remove/change, generation, retouch, upscale, and image
-                  extender. Imagekit CDN for on-the-fly delivery.
-                </p>
-              </div>
+          <div className="mt-8">
+            <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              Demos & experiments
             </div>
-          </article>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {demoProjects.map((p) => (
+                <a
+                  key={p.name}
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-start justify-between gap-3 rounded-xl border border-border bg-surface/60 p-4 transition-colors hover:border-mint/30 hover:bg-surface"
+                >
+                  <div className="min-w-0">
+                    <div className="truncate text-sm font-medium">{p.display}</div>
+                    <div className="mt-1 truncate text-xs text-muted-foreground">
+                      {p.description}
+                    </div>
+                  </div>
+                  <span className="shrink-0 font-mono text-[10px] text-muted-foreground transition-colors group-hover:text-mint">
+                    {p.language} ↗
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Stack */}
         <section id="stack" className="mt-24">
           <div className="mb-10 flex items-end justify-between">
-            <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">
-              Stack
-            </h2>
+            <h2 className="text-3xl font-medium tracking-tight sm:text-4xl">Stack</h2>
             <span className="font-mono text-xs text-muted-foreground">04 / tools</span>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {[
-              {
-                title: "Languages",
-                items: ["JavaScript", "TypeScript", "HTML5", "CSS3"],
-              },
-              {
-                title: "Frameworks",
-                items: ["React.js", "Redux", "Next.js", "TanStack"],
-              },
-              {
-                title: "UI & Tooling",
-                items: ["Material-UI", "Tailwind", "Shadcn UI", "AG Grid", "Vite", "Webpack"],
-              },
-              {
-                title: "Testing",
-                items: ["Vitest", "Jest", "RTL", "ESLint"],
-              },
-              {
-                title: "Cloud",
-                items: ["AWS S3", "CloudFront", "Route 53", "Lambda"],
-              },
-              {
-                title: "CI/CD",
-                items: ["GitHub Actions", "GitLab CI", "Vercel", "Netlify"],
-              },
-              {
-                title: "Practices",
-                items: ["Code Reviews", "Agile/Scrum", "Mentorship"],
-              },
-              {
-                title: "AI Tooling",
-                items: ["Cursor", "CodeRabbit", "Copilot"],
-              },
+              { title: "Languages", items: ["JavaScript", "TypeScript", "HTML5", "CSS3"] },
+              { title: "Frameworks", items: ["React.js", "Redux", "Next.js", "TanStack"] },
+              { title: "UI & Tooling", items: ["Material-UI", "Tailwind", "Shadcn UI", "AG Grid", "Vite", "Webpack"] },
+              { title: "Testing", items: ["Vitest", "Jest", "RTL", "ESLint"] },
+              { title: "Cloud", items: ["AWS S3", "CloudFront", "Route 53", "Lambda"] },
+              { title: "CI/CD", items: ["GitHub Actions", "GitLab CI", "Vercel", "Netlify"] },
+              { title: "Practices", items: ["Code Reviews", "Agile/Scrum", "Mentorship"] },
+              { title: "AI Tooling", items: ["Cursor", "CodeRabbit", "Copilot"] },
             ].map((g) => (
               <div
                 key={g.title}
-                className="rounded-2xl border border-border bg-surface p-5"
+                className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-mint/30"
               >
                 <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
                   {g.title}
                 </div>
                 <ul className="mt-3 space-y-1.5 text-sm">
-                  {g.items.map((i) => (
-                    <li key={i}>{i}</li>
-                  ))}
+                  {g.items.map((i) => <li key={i}>{i}</li>)}
                 </ul>
               </div>
             ))}
@@ -424,6 +425,13 @@ function Portfolio() {
                   className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
                 >
                   sahilsiddiquihere@gmail.com →
+                </a>
+                <a
+                  href={resumeAsset.url}
+                  download="Sahil_Siddiqui_Resume.pdf"
+                  className="inline-flex items-center gap-2 rounded-lg border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+                >
+                  Download Resume ↓
                 </a>
                 <a
                   href="tel:+919561706100"

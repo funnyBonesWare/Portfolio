@@ -367,29 +367,83 @@ function Portfolio() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              { title: "Languages", items: ["JavaScript", "TypeScript", "HTML5", "CSS3"] },
-              { title: "Frameworks", items: ["React.js", "Redux", "Next.js", "TanStack"] },
-              { title: "UI & Tooling", items: ["Material-UI", "Tailwind", "Shadcn UI", "AG Grid", "Vite", "Webpack"] },
-              { title: "Testing", items: ["Vitest", "Jest", "RTL", "ESLint"] },
-              { title: "Cloud", items: ["AWS S3", "CloudFront", "Route 53", "Lambda"] },
-              { title: "CI/CD", items: ["GitHub Actions", "GitLab CI", "Vercel", "Netlify"] },
-              { title: "Practices", items: ["Code Reviews", "Agile/Scrum", "Mentorship"] },
-              { title: "AI Tooling", items: ["Cursor", "CodeRabbit", "Copilot"] },
-            ].map((g) => (
-              <div
-                key={g.title}
-                className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-mint/30"
-              >
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
-                  {g.title}
+            {(() => {
+              const slugMap: Record<string, string> = {
+                JavaScript: "javascript",
+                TypeScript: "typescript",
+                HTML5: "html5",
+                CSS3: "css3",
+                "React.js": "react",
+                Redux: "redux",
+                "Next.js": "nextdotjs",
+                TanStack: "reactquery",
+                "Material-UI": "mui",
+                Tailwind: "tailwindcss",
+                "Shadcn UI": "shadcnui",
+                "AG Grid": "aggrid",
+                Vite: "vite",
+                Webpack: "webpack",
+                Vitest: "vitest",
+                Jest: "jest",
+                RTL: "testinglibrary",
+                ESLint: "eslint",
+                "AWS S3": "amazons3",
+                CloudFront: "amazoncloudfront",
+                "Route 53": "amazonroute53",
+                Lambda: "awslambda",
+                "GitHub Actions": "githubactions",
+                "GitLab CI": "gitlab",
+                Vercel: "vercel",
+                Netlify: "netlify",
+                Cursor: "cursor",
+                CodeRabbit: "coderabbit",
+                Copilot: "githubcopilot",
+              };
+              const groups = [
+                { title: "Languages", items: ["JavaScript", "TypeScript", "HTML5", "CSS3"] },
+                { title: "Frameworks", items: ["React.js", "Redux", "Next.js", "TanStack"] },
+                { title: "UI & Tooling", items: ["Material-UI", "Tailwind", "Shadcn UI", "AG Grid", "Vite", "Webpack"] },
+                { title: "Testing", items: ["Vitest", "Jest", "RTL", "ESLint"] },
+                { title: "Cloud", items: ["AWS S3", "CloudFront", "Route 53", "Lambda"] },
+                { title: "CI/CD", items: ["GitHub Actions", "GitLab CI", "Vercel", "Netlify"] },
+                { title: "Practices", items: ["Code Reviews", "Agile/Scrum", "Mentorship"] },
+                { title: "AI Tooling", items: ["Cursor", "CodeRabbit", "Copilot"] },
+              ];
+              return groups.map((g) => (
+                <div
+                  key={g.title}
+                  className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-mint/30"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+                    {g.title}
+                  </div>
+                  <ul className="mt-3 space-y-2 text-sm">
+                    {g.items.map((i) => {
+                      const slug = slugMap[i];
+                      return (
+                        <li key={i} className="flex items-center gap-2.5">
+                          {slug ? (
+                            <img
+                              src={`https://cdn.simpleicons.org/${slug}/a8ffd6`}
+                              alt=""
+                              width={14}
+                              height={14}
+                              loading="lazy"
+                              className="size-3.5 shrink-0 opacity-90"
+                            />
+                          ) : (
+                            <span className="inline-block size-1.5 shrink-0 rounded-full bg-mint/60" />
+                          )}
+                          <span>{i}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
-                <ul className="mt-3 space-y-1.5 text-sm">
-                  {g.items.map((i) => <li key={i}>{i}</li>)}
-                </ul>
-              </div>
-            ))}
+              ));
+            })()}
           </div>
+
         </section>
 
         {/* Contact */}

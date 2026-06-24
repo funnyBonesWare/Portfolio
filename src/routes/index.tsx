@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
+import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { featuredProjects, demoProjects } from "@/data/projects";
 
 const HeroScene = lazy(() => import("@/components/HeroScene"));
@@ -167,8 +168,8 @@ function Portfolio() {
               </div>
             </div>
 
-            {/* 3D Canvas column */}
-            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[520px]">
+            {/* 3D Canvas + Portrait column */}
+            <div className="relative h-[420px] w-full sm:h-[500px] lg:h-[560px]">
               <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
               <div className="absolute inset-0 [perspective:1200px]">
                 <Suspense
@@ -179,12 +180,30 @@ function Portfolio() {
                   <HeroScene />
                 </Suspense>
               </div>
+
+              {/* Portrait — floating glass frame over the 3D scene */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative [transform:perspective(1200px)_rotateY(-8deg)_rotateX(4deg)] transition-transform duration-500 hover:[transform:perspective(1200px)_rotateY(-4deg)_rotateX(2deg)]">
+                  <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-mint/40 via-transparent to-mint-glow/30 blur-2xl" />
+                  <div className="relative overflow-hidden rounded-[1.75rem] border border-mint/30 bg-surface/40 p-1.5 shadow-[0_40px_100px_-30px_oklch(0.82_0.18_165/0.55)] backdrop-blur-xl">
+                    <img
+                      src={portraitAsset.url}
+                      alt="Sahil Siddiqui — Senior Frontend Developer"
+                      width={320}
+                      height={400}
+                      className="h-[300px] w-[240px] rounded-[1.5rem] object-cover sm:h-[360px] sm:w-[280px] lg:h-[420px] lg:w-[320px]"
+                      loading="eager"
+                    />
+                  </div>
+                </div>
+              </div>
+
               {/* Floating chip annotations */}
               <div className="pointer-events-none absolute left-2 top-6 rounded-lg border border-border bg-surface/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-md">
                 react · ts · webgl
               </div>
               <div className="pointer-events-none absolute bottom-4 right-2 rounded-lg border border-mint/30 bg-mint/5 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mint backdrop-blur-md">
-                60 fps render
+                bengaluru · india
               </div>
             </div>
           </div>

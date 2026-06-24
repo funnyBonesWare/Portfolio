@@ -116,17 +116,11 @@ function HeroSection() {
             >
               Download Resume ↓
             </a>
-            <Link
-              to="/hire"
+            <a
+              href="#contact"
               className="inline-flex items-center gap-2 rounded-lg border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
             >
               Hire me →
-            </Link>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-mint/40"
-            >
-              Let's talk →
             </a>
           </div>
         </div>

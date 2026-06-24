@@ -111,8 +111,7 @@ function Portfolio() {
           <div className="flex min-w-0 items-center gap-2 font-mono text-sm">
             <span className="inline-block size-2 rounded-full bg-mint live-dot" />
             <span className="truncate font-medium tracking-tight">
-              sahil_siddiqui
-              <span className="whitespace-pre-line text-muted-foreground">.xyz{"\n"}</span>
+              Sahil Siddiqui
             </span>
           </div>
           <nav className="hidden gap-6 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:flex sm:items-center">
@@ -142,7 +141,7 @@ function Portfolio() {
               </p>
               <h1 className="text-balance text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
                 Senior frontend engineer shipping{" "}
-                <span className="text-mint-gradient italic">high-velocity.</span>
+                <span className="text-mint-gradient italic">high-velocity Software.</span>
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
                 I'm Sahil — 6+ years architecting React &amp; TypeScript apps. Led the

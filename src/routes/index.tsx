@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
-import { featuredProjects, demoProjects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 
 const HeroScene = lazy(() => import("@/components/HeroScene"));
 
@@ -357,32 +357,6 @@ function Portfolio() {
             ))}
           </div>
 
-          <div className="mt-8">
-            <div className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Demos & experiments
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {demoProjects.map((p) => (
-                <a
-                  key={p.name}
-                  href={p.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-start justify-between gap-3 rounded-xl border border-border bg-surface/60 p-4 transition-colors hover:border-mint/30 hover:bg-surface"
-                >
-                  <div className="min-w-0">
-                    <div className="truncate text-sm font-medium">{p.display}</div>
-                    <div className="mt-1 truncate text-xs text-muted-foreground">
-                      {p.description}
-                    </div>
-                  </div>
-                  <span className="shrink-0 font-mono text-[10px] text-muted-foreground transition-colors group-hover:text-mint">
-                    {p.language} ↗
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
         </section>
 
         {/* Stack */}

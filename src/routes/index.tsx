@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Suspense } from "react";
 import {
   Cloud,
@@ -35,7 +35,7 @@ const mediumPostsQuery = queryOptions({
 const githubReposQuery = queryOptions({
   queryKey: ["github-repos"],
   queryFn: () => getGithubRepos(),
-  staleTime: 1000 * 60 * 10,
+  staleTime: 1000 * 60,
   gcTime: 1000 * 60 * 60,
 });
 
@@ -469,6 +469,21 @@ function ProjectsList() {
   );
 }
 
+function ProjectsRefreshButton() {
+  const qc = useQueryClient();
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        qc.invalidateQueries({ queryKey: ["github-repos"] })
+      }
+      className="text-xs uppercase tracking-widest text-mint hover:underline"
+    >
+      Refresh
+    </button>
+  );
+}
+
 function ProjectsSection() {
   return (
     <section id="projects" className="mt-32 scroll-mt-24">
@@ -491,10 +506,15 @@ function ProjectsSection() {
             >
               github.com/funnyBonesWare
             </a>
-            {" "}— ranked by stars and recency, refreshed every few minutes.
+            {" "}— ranked by stars and recency, refreshed every minute.
           </>
         }
-        right="Live · GitHub API"
+        right={
+          <div className="flex items-center gap-3">
+            <span>Live · GitHub API</span>
+            <ProjectsRefreshButton />
+          </div>
+        }
       />
       <Suspense fallback={<ProjectsSkeleton />}>
         <ProjectsList />

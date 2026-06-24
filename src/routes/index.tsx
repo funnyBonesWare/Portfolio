@@ -51,7 +51,11 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(mediumPostsQuery),
   component: Portfolio,
+  errorComponent: ({ error }) => (
+    <div className="p-6 font-mono text-sm text-destructive">{error.message}</div>
+  ),
 });
 
 function Tile({

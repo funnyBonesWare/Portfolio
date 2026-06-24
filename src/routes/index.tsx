@@ -370,6 +370,8 @@ function SubProject({ p }: { p: (typeof featuredProjects)[number] }) {
 
 function ProjectsSection() {
   const [featured, ...rest] = featuredProjects;
+  const visibleRest = rest.slice(0, 3);
+  const hasMore = featuredProjects.length > 4;
   return (
     <section id="projects" className="mt-32 scroll-mt-24">
       <PageHeader
@@ -403,19 +405,32 @@ function ProjectsSection() {
             <FeaturedProject p={featured} />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {rest.slice(0, 2).map((p) => (
+            {visibleRest.slice(0, 2).map((p) => (
               <SubProject key={p.name} p={p} />
             ))}
           </div>
-          {rest.length > 2 && (
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
-              {rest.slice(2).map((p) => (
-                <SubProject key={p.name} p={p} />
-              ))}
+          {visibleRest[2] && (
+            <div className="lg:col-span-3">
+              <SubProject p={visibleRest[2]} />
             </div>
           )}
         </div>
       ) : null}
+
+      {hasMore && (
+        <div className="mt-8 flex justify-center">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+            onClick={openTopLevel(GITHUB_URL)}
+            className="group inline-flex items-center gap-2 border border-mint/40 bg-mint/5 px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+          >
+            View all {featuredProjects.length} repos on GitHub
+            <span className="transition-transform group-hover:translate-x-0.5">↗</span>
+          </a>
+        </div>
+      )}
     </section>
   );
 }

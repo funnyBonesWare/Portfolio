@@ -92,6 +92,48 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" },
       { rel: "stylesheet", href: appCss },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Sahil Siddiqui",
+          jobTitle: "Senior Frontend Developer",
+          description:
+            "Senior Frontend Developer & JavaScript Architect with 6+ years building scalable React/TypeScript apps. Currently leading frontend at Elocity for a real-time EV charging platform used by 20+ global operators.",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Bengaluru",
+            addressCountry: "IN",
+          },
+          sameAs: [
+            "https://github.com/funnyBonesWare",
+            "https://www.linkedin.com/in/sahilsamimsiddiqui",
+            "https://medium.com/@sahilsamimsiddiqui",
+          ],
+          knowsAbout: [
+            "React",
+            "TypeScript",
+            "JavaScript",
+            "Frontend Architecture",
+            "Next.js",
+            "AWS",
+          ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Sahil Siddiqui — Senior Frontend Developer",
+          description:
+            "Portfolio of Sahil Siddiqui — Senior Frontend Developer & JavaScript Architect (6+ yrs). React, TypeScript, AWS.",
+          author: { "@type": "Person", name: "Sahil Siddiqui" },
+        }),
+      },
+    ],
   }),
 
   shellComponent: RootShell,

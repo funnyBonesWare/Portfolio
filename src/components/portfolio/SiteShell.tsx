@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 
@@ -11,8 +11,10 @@ const navItems = [
 ] as const;
 
 export function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-mint/30 selection:text-mint-glow">
+
       <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-6 py-4 sm:flex sm:justify-between">
           <Link
@@ -57,7 +59,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">{children}</main>
+      <main key={pathname} className="route-transition mx-auto max-w-6xl px-6 py-12 sm:py-16">{children}</main>
 
       <footer className="mx-auto mt-16 flex max-w-6xl flex-col items-start justify-between gap-3 border-t border-border px-6 py-8 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center">
         <div>© {new Date().getFullYear()} Sahil Siddiqui · Bengaluru</div>

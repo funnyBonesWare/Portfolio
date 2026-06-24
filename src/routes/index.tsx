@@ -111,7 +111,7 @@ function Portfolio() {
             <span className="inline-block size-2 rounded-full bg-mint live-dot" />
             <span className="truncate font-medium tracking-tight">
               sahil_siddiqui
-              <span className="text-muted-foreground">.dev</span>
+              <span className="whitespace-pre-line text-muted-foreground">.xyz{"\n"}</span>
             </span>
           </div>
           <nav className="hidden gap-6 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:flex sm:items-center">

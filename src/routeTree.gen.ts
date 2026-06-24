@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as HireRouteImport } from './routes/hire'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogSeniorFrontendInterviewGuideRouteImport } from './routes/blog.senior-frontend-interview-guide'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HireRoute = HireRouteImport.update({
+  id: '/hire',
+  path: '/hire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -32,34 +38,43 @@ const BlogSeniorFrontendInterviewGuideRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hire': typeof HireRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/senior-frontend-interview-guide': typeof BlogSeniorFrontendInterviewGuideRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hire': typeof HireRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/senior-frontend-interview-guide': typeof BlogSeniorFrontendInterviewGuideRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hire': typeof HireRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/senior-frontend-interview-guide': typeof BlogSeniorFrontendInterviewGuideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml' | '/blog/senior-frontend-interview-guide'
+  fullPaths:
+    | '/'
+    | '/hire'
+    | '/sitemap.xml'
+    | '/blog/senior-frontend-interview-guide'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml' | '/blog/senior-frontend-interview-guide'
+  to: '/' | '/hire' | '/sitemap.xml' | '/blog/senior-frontend-interview-guide'
   id:
     | '__root__'
     | '/'
+    | '/hire'
     | '/sitemap.xml'
     | '/blog/senior-frontend-interview-guide'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HireRoute: typeof HireRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSeniorFrontendInterviewGuideRoute: typeof BlogSeniorFrontendInterviewGuideRoute
 }
@@ -71,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire': {
+      id: '/hire'
+      path: '/hire'
+      fullPath: '/hire'
+      preLoaderRoute: typeof HireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -92,6 +114,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HireRoute: HireRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSeniorFrontendInterviewGuideRoute: BlogSeniorFrontendInterviewGuideRoute,
 }

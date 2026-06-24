@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
-import { featuredProjects, demoProjects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 
 const HeroScene = lazy(() => import("@/components/HeroScene"));
 

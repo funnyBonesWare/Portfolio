@@ -184,14 +184,27 @@ function Portfolio() {
               </div>
             </div>
 
-            {/* 3D Canvas + Portrait column */}
-            <div className="relative h-[420px] w-full sm:h-[500px] lg:h-[560px]">
+            {/* Animated hero column + Portrait */}
+            <div className="relative h-[420px] w-full sm:h-[500px] lg:h-[560px] overflow-hidden rounded-3xl">
               <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
               <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-mint/10 via-transparent to-transparent" />
 
-              {/* Portrait — floating glass frame over the 3D scene */}
+              {/* Ambient glow + orbiting rings (pure CSS, GPU only) */}
+              <div className="pointer-events-none absolute inset-0">
+                <div className="hero-glow-blob size-[340px] sm:size-[420px] lg:size-[500px]" />
+                <div className="hero-orbit-ring size-[300px] sm:size-[380px] lg:size-[460px]">
+                  <span className="absolute -top-1 left-1/2 -translate-x-1/2 size-2 rounded-full bg-mint shadow-[0_0_12px_var(--mint)]" />
+                </div>
+                <div className="hero-orbit-ring-2 size-[420px] sm:size-[520px] lg:size-[620px]">
+                  <span className="absolute top-1/2 -right-1 -translate-y-1/2 size-1.5 rounded-full bg-mint-glow shadow-[0_0_10px_var(--mint-glow)]" />
+                  <span className="absolute -bottom-1 left-[30%] size-1.5 rounded-full bg-mint/80" />
+                </div>
+                <div className="hero-scan-line opacity-40" />
+              </div>
+
+              {/* Portrait — floating glass frame */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative [transform:perspective(1200px)_rotateY(-8deg)_rotateX(4deg)] transition-transform duration-500 hover:[transform:perspective(1200px)_rotateY(-4deg)_rotateX(2deg)]">
+                <div className="hero-float relative [transform:perspective(1200px)_rotateY(-8deg)_rotateX(4deg)] transition-transform duration-500 hover:[transform:perspective(1200px)_rotateY(-4deg)_rotateX(2deg)]">
                   <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-mint/40 via-transparent to-mint-glow/30 blur-2xl" />
                   <div className="relative overflow-hidden rounded-[1.75rem] border border-mint/30 bg-surface/40 p-1.5 shadow-[0_40px_100px_-30px_oklch(0.82_0.18_165/0.55)] backdrop-blur-xl">
                     <img

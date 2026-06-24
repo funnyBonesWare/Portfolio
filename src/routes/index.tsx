@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Suspense } from "react";
 import {
@@ -116,17 +116,11 @@ function HeroSection() {
             >
               Download Resume ↓
             </a>
-            <Link
-              to="/hire"
+            <a
+              href="#contact"
               className="inline-flex items-center gap-2 rounded-lg border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
             >
               Hire me →
-            </Link>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 text-sm font-medium transition-colors hover:border-mint/40"
-            >
-              Let's talk →
             </a>
           </div>
         </div>
@@ -632,15 +626,9 @@ function HireMeSection() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              to="/hire"
-              className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
-            >
-              See the hire page →
-            </Link>
             <a
               href={`mailto:${EMAIL}?subject=Senior%20Frontend%20Role`}
-              className="inline-flex items-center gap-2 rounded-lg border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
             >
               {EMAIL} →
             </a>

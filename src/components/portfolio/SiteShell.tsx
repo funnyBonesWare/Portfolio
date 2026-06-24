@@ -32,13 +32,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 {item.label}
               </a>
             ))}
-            <Link
-              to="/hire"
-              className="inline-flex items-center gap-1.5 rounded-full border border-mint/40 bg-mint/5 px-3 py-1.5 text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
-              activeProps={{ className: "bg-mint text-primary-foreground" }}
-            >
-              Hire me
-            </Link>
             <a
               href={resumeAsset.url}
               download="Sahil_Siddiqui_Resume.pdf"

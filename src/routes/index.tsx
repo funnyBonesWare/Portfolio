@@ -382,6 +382,7 @@ function Portfolio() {
                 "Material-UI": "mui",
                 Tailwind: "tailwindcss",
                 "Shadcn UI": "shadcnui",
+                "Ant Design": "antdesign",
                 Vite: "vite",
                 Webpack: "webpack",
                 Vitest: "vitest",
@@ -409,7 +410,7 @@ function Portfolio() {
               const groups = [
                 { title: "Languages", items: ["JavaScript", "TypeScript", "HTML5", "CSS3"] },
                 { title: "Frameworks", items: ["React.js", "Redux", "Next.js", "TanStack"] },
-                { title: "UI & Tooling", items: ["Material-UI", "Tailwind", "Shadcn UI", "AG Grid", "Vite", "Webpack"] },
+                { title: "UI & Tooling", items: ["Material-UI", "Ant Design", "Tailwind", "Shadcn UI", "AG Grid", "Vite", "Webpack"] },
                 { title: "Testing", items: ["Vitest", "Jest", "RTL", "ESLint"] },
                 { title: "Cloud", items: ["AWS S3", "CloudFront", "Route 53", "Lambda"] },
                 { title: "CI/CD", items: ["GitHub Actions", "GitLab CI", "Vercel", "Netlify"] },

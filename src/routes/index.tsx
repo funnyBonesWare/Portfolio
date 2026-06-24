@@ -6,6 +6,22 @@ import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { featuredProjects } from "@/data/projects";
 
 const HeroScene = lazy(() => import("@/components/HeroScene"));
+const GITHUB_URL = "https://github.com/funnyBonesWare";
+const LINKEDIN_URL = "https://www.linkedin.com/in/sahil-siddiqui-8416b8195/";
+
+function openTopLevel(url: string) {
+  return (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window === "undefined" || window.top === window.self) return;
+
+    event.preventDefault();
+
+    try {
+      window.top.location.href = url;
+    } catch {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  };
+}
 
 
 export const Route = createFileRoute("/")({
@@ -342,9 +358,10 @@ function Portfolio() {
               <p className="mt-2 text-sm text-muted-foreground">
                 Selected repos from{" "}
                 <a
-                  href="https://github.com/funnyBonesWare"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={openTopLevel(GITHUB_URL)}
                   className="text-mint hover:underline"
                 >
                   github.com/funnyBonesWare
@@ -500,17 +517,19 @@ function Portfolio() {
 
               <div className="mt-10 flex flex-wrap gap-6 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                 <a
-                  href="https://github.com/funnyBonesWare"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={openTopLevel(GITHUB_URL)}
                   className="transition-colors hover:text-mint"
                 >
                   GitHub ↗
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/sahil-siddiqui-8416b8195"
+                  href={LINKEDIN_URL}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={openTopLevel(LINKEDIN_URL)}
                   className="transition-colors hover:text-mint"
                 >
                   LinkedIn ↗

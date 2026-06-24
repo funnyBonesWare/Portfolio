@@ -11,6 +11,7 @@ export type GithubRepo = {
   pushedAt: string;
   homepage: string | null;
   topics: string[];
+  demoUrl: string | null;
 };
 
 const GITHUB_USER = "funnyBonesWare";
@@ -42,41 +43,100 @@ type RawRepo = {
   private: boolean;
 };
 
+const GH_HEADERS: HeadersInit = {
+  Accept: "application/vnd.github+json",
+  "User-Agent": "Lovable Portfolio Bot",
+  "X-GitHub-Api-Version": "2022-11-28",
+};
+
+const BAD_DEMO_HOSTS = ["github.com", "github.io/funnybonesware"]; // exclude self-links
+
+function isLikelyDemoUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+    const host = u.host.toLowerCase();
+    if (host === "github.com" || host.endsWith(".github.com")) return false;
+    if (host.includes("shields.io") || host.includes("badge")) return false;
+    if (/\.(png|jpe?g|gif|svg|webp)$/i.test(u.pathname)) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function extractDemoFromReadme(md: string): string | null {
+  // 1) Look for markdown links whose label mentions demo / live / preview / try / website
+  const linkRe = /\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+  const labelHints = /(demo|live|preview|try it|website|deployed|visit|launch)/i;
+  let m: RegExpExecArray | null;
+  while ((m = linkRe.exec(md))) {
+    const [, label, href] = m;
+    if (labelHints.test(label) && isLikelyDemoUrl(href)) return href;
+  }
+  // 2) Fall back to a section labeled Demo / Live / Preview
+  const sectionRe = /(?:^|\n)\s*#{1,6}\s*(demo|live|preview|website)[^\n]*\n([\s\S]{0,400})/i;
+  const sec = md.match(sectionRe);
+  if (sec) {
+    const urlRe = /https?:\/\/[^\s)>\]]+/g;
+    const urls = sec[2].match(urlRe) ?? [];
+    for (const u of urls) if (isLikelyDemoUrl(u)) return u;
+  }
+  return null;
+}
+
+async function fetchDemoUrl(repo: string, homepage: string | null): Promise<string | null> {
+  if (homepage && isLikelyDemoUrl(homepage)) return homepage;
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB_USER}/${repo}/readme`,
+      { headers: { ...GH_HEADERS, Accept: "application/vnd.github.raw" } },
+    );
+    if (!res.ok) return null;
+    const md = await res.text();
+    return extractDemoFromReadme(md);
+  } catch {
+    return null;
+  }
+}
+
 export const getGithubRepos = createServerFn({ method: "GET" }).handler(
   async (): Promise<GithubRepo[]> => {
     try {
-      const res = await fetch(GITHUB_API, {
-        headers: {
-          Accept: "application/vnd.github+json",
-          "User-Agent": "Lovable Portfolio Bot",
-          "X-GitHub-Api-Version": "2022-11-28",
-        },
-      });
+      const res = await fetch(GITHUB_API, { headers: GH_HEADERS });
       if (!res.ok) return [];
       const raw = (await res.json()) as RawRepo[];
-      return raw
+      const filtered = raw
         .filter((r) => !r.fork && !r.archived && !r.private && !HIDE.has(r.name))
         .sort((a, b) => {
-          // Stars first, then most recent push
           if (b.stargazers_count !== a.stargazers_count) {
             return b.stargazers_count - a.stargazers_count;
           }
           return new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime();
-        })
-        .map((r) => ({
-          name: r.name,
-          display: prettify(r.name),
-          url: r.html_url,
-          description: r.description ?? "",
-          language: r.language ?? "Code",
-          stars: r.stargazers_count,
-          forks: r.forks_count,
-          pushedAt: r.pushed_at,
-          homepage: r.homepage,
-          topics: r.topics ?? [],
-        }));
+        });
+
+      // Fetch demo URL for top 10 only — avoids GitHub rate limits.
+      const TOP = 10;
+      const demoUrls = await Promise.all(
+        filtered.slice(0, TOP).map((r) => fetchDemoUrl(r.name, r.homepage)),
+      );
+
+      return filtered.map((r, i) => ({
+        name: r.name,
+        display: prettify(r.name),
+        url: r.html_url,
+        description: r.description ?? "",
+        language: r.language ?? "Code",
+        stars: r.stargazers_count,
+        forks: r.forks_count,
+        pushedAt: r.pushed_at,
+        homepage: r.homepage,
+        topics: r.topics ?? [],
+        demoUrl: i < TOP ? demoUrls[i] ?? null : null,
+      }));
     } catch {
       return [];
     }
   },
 );
+

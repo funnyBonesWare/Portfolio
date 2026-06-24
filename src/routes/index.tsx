@@ -1,11 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { Suspense } from "react";
 import { Cloud, Database, GitPullRequest, KanbanSquare, Route as RouteIcon, Sigma, Users, Table2 } from "lucide-react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { featuredProjects } from "@/data/projects";
+import { getMediumPosts, type MediumPost } from "@/lib/medium.functions";
 
 const GITHUB_URL = "https://github.com/funnyBonesWare";
 const LINKEDIN_URL = "https://www.linkedin.com/in/sahil-siddiqui-8416b8195/";
+const MEDIUM_URL = "https://medium.com/@sahilsamimsiddiqui";
+
+const mediumPostsQuery = queryOptions({
+  queryKey: ["medium-posts"],
+  queryFn: () => getMediumPosts(),
+  staleTime: 1000 * 60 * 10, // 10 minutes
+  gcTime: 1000 * 60 * 60,
+});
 
 function openTopLevel(url: string) {
   return (event: React.MouseEvent<HTMLAnchorElement>) => {
@@ -40,7 +51,11 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(mediumPostsQuery),
   component: Portfolio,
+  errorComponent: ({ error }) => (
+    <div className="p-6 font-mono text-sm text-destructive">{error.message}</div>
+  ),
 });
 
 function Tile({
@@ -119,6 +134,100 @@ function ProjectCard({
   );
 }
 
+function formatDate(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function WritingSkeleton() {
+  return (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="h-48 animate-pulse rounded-2xl border border-border bg-surface/60"
+        />
+      ))}
+    </div>
+  );
+}
+
+function ArticleCard({ post }: { post: MediumPost }) {
+  return (
+    <a
+      href={post.link}
+      target="_blank"
+      rel="noreferrer"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/40 hover:shadow-[0_24px_60px_-30px_oklch(0.82_0.18_165/0.45)]"
+    >
+      {post.thumbnail && (
+        <div className="aspect-[16/9] w-full overflow-hidden bg-surface-2">
+          <img
+            src={post.thumbnail}
+            alt=""
+            loading="lazy"
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+          <span>{formatDate(post.pubDate)}</span>
+          <span className="text-muted-foreground transition-colors group-hover:text-mint">↗</span>
+        </div>
+        <h3 className="mt-3 text-lg font-medium leading-snug tracking-tight line-clamp-2">
+          {post.title}
+        </h3>
+        <p className="mt-3 text-sm text-muted-foreground line-clamp-3">{post.excerpt}</p>
+        {post.categories.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {post.categories.slice(0, 3).map((c) => (
+              <span
+                key={c}
+                className="rounded-md border border-border bg-surface-2 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground"
+              >
+                {c}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </a>
+  );
+}
+
+function WritingList() {
+  const { data: posts } = useSuspenseQuery(mediumPostsQuery);
+
+  if (!posts || posts.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-border bg-surface/40 p-8 text-center text-sm text-muted-foreground">
+        No posts yet. Head over to{" "}
+        <a
+          href={MEDIUM_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-mint hover:underline"
+        >
+          Medium
+        </a>{" "}
+        — new articles sync here automatically.
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((p) => (
+        <ArticleCard key={p.link} post={p} />
+      ))}
+    </div>
+  );
+}
+
+
 function Portfolio() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-mint/30 selection:text-mint-glow">
@@ -135,6 +244,7 @@ function Portfolio() {
             <a href="#work" className="transition-colors hover:text-mint">Work</a>
             <a href="#projects" className="transition-colors hover:text-mint">Projects</a>
             <a href="#stack" className="transition-colors hover:text-mint">Stack</a>
+            <a href="#writing" className="transition-colors hover:text-mint">Writing</a>
             <a href="#contact" className="transition-colors hover:text-mint">Contact</a>
             <a
               href={resumeAsset.url}
@@ -477,6 +587,43 @@ function Portfolio() {
             })()}
           </div>
 
+        </section>
+
+        {/* Writing — auto-synced from Medium RSS */}
+        <section id="writing" className="mt-24">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+                03 · writing
+              </div>
+              <h2 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">
+                Latest from Medium
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Auto-synced from{" "}
+                <a
+                  href={MEDIUM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-mint hover:underline"
+                >
+                  @sahilsamimsiddiqui
+                </a>{" "}
+                — new posts appear here within minutes of publishing.
+              </p>
+            </div>
+            <a
+              href={MEDIUM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-mint sm:inline-flex"
+            >
+              All posts ↗
+            </a>
+          </div>
+          <Suspense fallback={<WritingSkeleton />}>
+            <WritingList />
+          </Suspense>
         </section>
 
         {/* Contact */}

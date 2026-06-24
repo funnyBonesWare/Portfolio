@@ -602,27 +602,70 @@ function WritingSection() {
 
 // ---------- Hire Me ----------
 
+const HIRE_STATS: Array<{ value: string; label: string; blurb: string }> = [
+  { value: "6+", label: "Years", blurb: "Building production React & TypeScript apps end-to-end." },
+  { value: "20+", label: "Clients", blurb: "Enterprise operators on Elocity — Total Energies, Adani, Toronto Hydro." },
+  { value: "1M+", label: "Records", blurb: "Real-time dashboards streaming telemetry without dropped frames." },
+  { value: "3×", label: "Build speed", blurb: "Migrated legacy webpack to Vite + Turborepo monorepo." },
+];
+
+const HIRE_LOOKING_FOR: string[] = [
+  "Senior / Staff / Lead Frontend roles",
+  "Remote-first teams (IST or 4+ hour overlap)",
+  "Product companies with real users — fintech, climate, dev tools, infra",
+  "High-ownership IC track, or player-coach with a small team",
+  "Architecture, design systems, performance, DX — not pixel-pushing tickets",
+];
+
+const HIRE_BRING: string[] = [
+  "Frontend architecture: modular monoliths, monorepos, micro-frontends when warranted",
+  "Design systems: tokens, headless primitives, accessibility, theming",
+  "Real-time UI: WebSockets, SSE, optimistic updates, conflict resolution",
+  "Performance: bundle budgets, Core Web Vitals, profiling, list virtualization",
+  "DX: TypeScript ergonomics, CI/CD, preview envs, test pyramids that actually run",
+  "Mentorship: PR reviews, RFCs, pairing — leveling the team, not just shipping",
+];
+
+const HIRE_STACK: string[] = [
+  "React 19", "TypeScript", "Next.js", "TanStack (Router/Query/Start)", "Vite", "Tailwind v4",
+  "shadcn/ui", "Radix", "Zustand", "Redux Toolkit", "React Hook Form", "Zod",
+  "Node.js", "tRPC", "PostgreSQL", "Supabase", "AWS (Lambda, S3, CloudFront)",
+  "Cloudflare Workers", "Playwright", "Vitest", "Storybook", "Figma",
+];
+
+const HIRE_FACTS: Array<{ label: string; value: string }> = [
+  { label: "Location", value: "Bengaluru, India (IST)" },
+  { label: "Work mode", value: "Remote (open to occasional travel)" },
+  { label: "Notice period", value: "2 months" },
+  { label: "Engagement", value: "Full-time · Contract-to-hire · Consulting" },
+  { label: "Compensation", value: "Market for senior / staff IC · open to discuss" },
+  { label: "Visa / Work auth", value: "Indian citizen — remote contractor or EOR" },
+];
+
 function HireMeSection() {
   return (
     <section id="contact" className="mt-24 scroll-mt-24">
       <PageHeader eyebrow="06 · hire me" title="Hire me" />
 
+      {/* Headline card */}
       <div className="relative overflow-hidden rounded-3xl border border-mint/30 bg-surface p-8 sm:p-14">
         <div className="absolute inset-0 grid-bg opacity-40" />
         <div className="absolute -right-20 -top-20 size-64 rounded-full bg-mint/20 blur-3xl" />
         <div className="relative">
           <div className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-mint/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
             <span className="size-1.5 rounded-full bg-mint animate-pulse" />
-            Available · Senior / Staff Frontend
+            Available · Senior / Staff Frontend · Remote (IST)
           </div>
 
-          <h2 className="mt-5 max-w-2xl text-balance text-4xl font-medium tracking-tight sm:text-5xl">
+          <h2 className="mt-5 max-w-3xl text-balance text-4xl font-medium tracking-tight sm:text-5xl">
             Looking for a senior frontend who{" "}
             <span className="text-mint-gradient italic">ships?</span>
           </h2>
-          <p className="mt-5 max-w-xl text-muted-foreground">
-            6+ years architecting React &amp; TypeScript at scale. Remote (IST-friendly), 2 month{"\u00a0"}notice.
-            Open to senior / staff roles, architecture consulting, and interesting freelance.
+          <p className="mt-5 max-w-2xl text-muted-foreground">
+            6+ years architecting React &amp; TypeScript at scale. I lead the frontend at
+            Elocity for a real-time EV charging platform used by 20+ global operators including
+            Total Energies, Adani, and Toronto Hydro. Open to senior / staff roles, architecture
+            consulting, and interesting freelance.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -635,7 +678,7 @@ function HireMeSection() {
             <a
               href={resumeAsset.url}
               download="Sahil_Siddiqui_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-5 py-3 text-sm font-medium transition-colors hover:border-mint/40"
+              className="inline-flex items-center gap-2 rounded-lg border border-mint/40 bg-mint/10 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
             >
               Download Resume ↓
             </a>
@@ -668,6 +711,147 @@ function HireMeSection() {
             </a>
           </div>
         </div>
+      </div>
+
+      {/* Stats */}
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {HIRE_STATS.map((s) => (
+          <div
+            key={s.label}
+            className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-mint/40"
+          >
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              {s.label}
+            </div>
+            <div className="mt-3 text-4xl font-semibold text-mint">{s.value}</div>
+            <p className="mt-2 text-sm text-muted-foreground">{s.blurb}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Looking for / Bring */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+            What I'm looking for
+          </div>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            {HIRE_LOOKING_FOR.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+                <span className="text-foreground/90">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
+          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+            What I bring
+          </div>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            {HIRE_BRING.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+                <span className="text-foreground/90">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Recent impact */}
+      <div className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+              Recent impact · Elocity
+            </div>
+            <h3 className="mt-2 text-2xl font-medium tracking-tight">
+              Lead Frontend Engineer · EV charging platform
+            </h3>
+          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            2022 — Present
+          </span>
+        </div>
+        <ul className="mt-5 grid gap-3 text-sm text-foreground/90 sm:grid-cols-2">
+          <li className="flex gap-3">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+            Architected operator dashboard handling 1M+ real-time telemetry events / day.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+            Shipped white-label theming for 20+ operators from a single React codebase.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+            Migrated webpack → Vite + Turborepo; CI builds 3× faster, dev HMR sub-second.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+            Owned the design system: 80+ primitives, Storybook, a11y, dark mode.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+            Mentored 4 engineers — RFCs, PR culture, on-call playbooks.
+          </li>
+          <li className="flex gap-3">
+            <span className="mt-2 size-1.5 shrink-0 rounded-full bg-mint" />
+            Cut p75 LCP from 3.8s → 1.4s across the operator console.
+          </li>
+        </ul>
+      </div>
+
+      {/* Stack */}
+      <div className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+          Stack I reach for
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {HIRE_STACK.map((tech) => (
+            <span
+              key={tech}
+              className="inline-flex items-center rounded-full border border-border bg-surface-2 px-3 py-1 text-xs text-foreground/90 transition-colors hover:border-mint/40 hover:text-mint"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Quick facts */}
+      <div className="mt-8 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+          Quick facts for recruiters
+        </div>
+        <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {HIRE_FACTS.map((f) => (
+            <div key={f.label} className="rounded-xl border border-border bg-surface-2 p-4">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                {f.label}
+              </dt>
+              <dd className="mt-2 text-sm text-foreground/90">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {/* Final CTA */}
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-mint/30 bg-mint/5 p-6 sm:p-8">
+        <div>
+          <h3 className="text-xl font-medium tracking-tight">
+            Have a role that fits?
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Send a short brief — role, team, stack, comp band. I reply within 48 hours.
+          </p>
+        </div>
+        <a
+          href={`mailto:${EMAIL}?subject=Senior%20Frontend%20Role`}
+          className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
+        >
+          Start the conversation →
+        </a>
       </div>
     </section>
   );

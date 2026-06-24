@@ -35,7 +35,7 @@ const mediumPostsQuery = queryOptions({
 const githubReposQuery = queryOptions({
   queryKey: ["github-repos"],
   queryFn: () => getGithubRepos(),
-  staleTime: 1000 * 60 * 10,
+  staleTime: 1000 * 60,
   gcTime: 1000 * 60 * 60,
 });
 

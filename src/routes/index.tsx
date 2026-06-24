@@ -374,7 +374,7 @@ function Portfolio() {
                 JavaScript: "javascript",
                 TypeScript: "typescript",
                 HTML5: "html5",
-                CSS3: "css3",
+                CSS3: "css",
                 "React.js": "react",
                 Redux: "redux",
                 "Next.js": "nextdotjs",
@@ -382,17 +382,16 @@ function Portfolio() {
                 "Material-UI": "mui",
                 Tailwind: "tailwindcss",
                 "Shadcn UI": "shadcnui",
-                "AG Grid": "aggrid",
                 Vite: "vite",
                 Webpack: "webpack",
                 Vitest: "vitest",
                 Jest: "jest",
                 RTL: "testinglibrary",
                 ESLint: "eslint",
-                "AWS S3": "amazons3",
-                CloudFront: "amazoncloudfront",
-                "Route 53": "amazonroute53",
-                Lambda: "awslambda",
+                "AWS S3": "amazonwebservices",
+                CloudFront: "amazonwebservices",
+                "Route 53": "amazonwebservices",
+                Lambda: "amazonwebservices",
                 "GitHub Actions": "githubactions",
                 "GitLab CI": "gitlab",
                 Vercel: "vercel",
@@ -400,6 +399,12 @@ function Portfolio() {
                 Cursor: "cursor",
                 CodeRabbit: "coderabbit",
                 Copilot: "githubcopilot",
+              };
+              const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+                "AG Grid": Table2,
+                "Code Reviews": GitPullRequest,
+                "Agile/Scrum": KanbanSquare,
+                Mentorship: Users,
               };
               const groups = [
                 { title: "Languages", items: ["JavaScript", "TypeScript", "HTML5", "CSS3"] },
@@ -422,6 +427,7 @@ function Portfolio() {
                   <ul className="mt-3 space-y-2 text-sm">
                     {g.items.map((i) => {
                       const slug = slugMap[i];
+                      const Icon = iconMap[i] ?? Cloud;
                       return (
                         <li key={i} className="flex items-center gap-2.5">
                           {slug ? (
@@ -433,6 +439,8 @@ function Portfolio() {
                               loading="lazy"
                               className="size-3.5 shrink-0 opacity-90"
                             />
+                          ) : iconMap[i] ? (
+                            <Icon className="size-3.5 shrink-0 text-mint/90" />
                           ) : (
                             <span className="inline-block size-1.5 shrink-0 rounded-full bg-mint/60" />
                           )}

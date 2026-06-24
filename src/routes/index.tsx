@@ -187,13 +187,7 @@ function Portfolio() {
             {/* 3D Canvas + Portrait column */}
             <div className="relative h-[420px] w-full sm:h-[500px] lg:h-[560px]">
               <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
-              <div className="absolute inset-0 [perspective:1200px]">
-                <Suspense
-                  fallback={
-                    <div className="size-full rounded-3xl bg-gradient-to-br from-mint/10 via-transparent to-transparent" />
-                  }
-                >
-                  <HeroScene />
+              <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-mint/10 via-transparent to-transparent" />
                 </Suspense>
               </div>
 

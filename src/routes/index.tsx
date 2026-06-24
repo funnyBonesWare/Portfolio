@@ -127,7 +127,7 @@ function HeroSection() {
                 width={320}
                 height={400}
                 loading="eager"
-                className="relative h-72 w-full object-cover object-center grayscale-[0.15] transition-all duration-500 hover:grayscale-0"
+                className="relative aspect-[4/5] w-full object-cover object-top grayscale-[0.15] transition-all duration-500 hover:grayscale-0"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">

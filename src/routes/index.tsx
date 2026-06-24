@@ -139,15 +139,16 @@ function Portfolio() {
             <div className="relative z-10">
               <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-mint/30 bg-mint/5 px-3 py-1 font-mono text-xs text-mint">
                 <span className="inline-block size-1.5 rounded-full bg-mint live-dot" />
-                Open to Senior / Staff roles
+                Open to Senior / Staff roles · Remote
               </p>
               <h1 className="text-balance text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl md:text-7xl">
                 Senior frontend engineer shipping{" "}
                 <span className="text-mint-gradient italic pb-2 inline-block">high-velocity Software.</span>
               </h1>
               <p className="mt-6 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
-                I'm Sahil — 6+ years architecting React &amp; TypeScript apps. Led the
-                frontend for a real-time EV charging platform used by{" "}
+                I'm Sahil — 6+ years architecting React &amp; TypeScript apps, working{" "}
+                <span className="text-foreground">remotely from Bengaluru</span>. Currently
+                leading the frontend at Elocity for a real-time EV charging platform used by{" "}
                 <span className="text-foreground">20+ global operators</span>{" "}
                 including Total Energy, Adani, and Toronto Hydro.
               </p>
@@ -203,7 +204,7 @@ function Portfolio() {
                 react · js · ts
               </div>
               <div className="pointer-events-none absolute bottom-4 right-2 rounded-lg border border-mint/30 bg-mint/5 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mint backdrop-blur-md">
-                bengaluru · india
+                remote · bengaluru
               </div>
             </div>
           </div>

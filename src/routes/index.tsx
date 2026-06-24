@@ -1,11 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { Suspense } from "react";
 import { Cloud, Database, GitPullRequest, KanbanSquare, Route as RouteIcon, Sigma, Users, Table2 } from "lucide-react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { featuredProjects } from "@/data/projects";
+import { getMediumPosts, type MediumPost } from "@/lib/medium.functions";
 
 const GITHUB_URL = "https://github.com/funnyBonesWare";
 const LINKEDIN_URL = "https://www.linkedin.com/in/sahil-siddiqui-8416b8195/";
+const MEDIUM_URL = "https://medium.com/@sahilsamimsiddiqui";
+
+const mediumPostsQuery = queryOptions({
+  queryKey: ["medium-posts"],
+  queryFn: () => getMediumPosts(),
+  staleTime: 1000 * 60 * 10, // 10 minutes
+  gcTime: 1000 * 60 * 60,
+});
 
 function openTopLevel(url: string) {
   return (event: React.MouseEvent<HTMLAnchorElement>) => {

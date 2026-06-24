@@ -118,7 +118,7 @@ function HirePage() {
           Available now
         </span>
         <span className="text-sm text-muted-foreground">
-          Senior / Staff Frontend · Remote (IST-friendly) · 4-week notice
+          Senior / Staff Frontend · Remote (IST-friendly) · 2 month{"\u00a0"}notice
         </span>
         <div className="ml-auto flex flex-wrap gap-2">
           <a

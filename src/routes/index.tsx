@@ -244,6 +244,7 @@ function Portfolio() {
             <a href="#work" className="transition-colors hover:text-mint">Work</a>
             <a href="#projects" className="transition-colors hover:text-mint">Projects</a>
             <a href="#stack" className="transition-colors hover:text-mint">Stack</a>
+            <a href="#writing" className="transition-colors hover:text-mint">Writing</a>
             <a href="#contact" className="transition-colors hover:text-mint">Contact</a>
             <a
               href={resumeAsset.url}

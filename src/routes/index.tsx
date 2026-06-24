@@ -11,12 +11,13 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/sahil-siddiqui-8416b8195/";
 
 function openTopLevel(url: string) {
   return (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof window === "undefined" || window.top === window.self) return;
+    const topWindow = typeof window === "undefined" ? null : window.top;
+    if (!topWindow || topWindow === window.self) return;
 
     event.preventDefault();
 
     try {
-      window.top.location.href = url;
+      topWindow.location.href = url;
     } catch {
       window.open(url, "_blank", "noopener,noreferrer");
     }

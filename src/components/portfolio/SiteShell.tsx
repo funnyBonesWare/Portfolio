@@ -20,7 +20,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             className="flex min-w-0 items-center gap-2 font-mono text-sm transition-opacity hover:opacity-80"
           >
             <span className="inline-block size-2 rounded-full bg-mint live-dot" />
-            <span className="truncate font-medium tracking-tight">Sahil Siddiqui</span>
+    <span className="truncate font-medium tracking-tight">Sahil Siddiqui</span>
           </Link>
           <nav className="hidden gap-6 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:flex sm:items-center">
             {navItems.map((item) => (
@@ -32,10 +32,17 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 {item.label}
               </a>
             ))}
+            <Link
+              to="/hire"
+              className="inline-flex items-center gap-1.5 rounded-full border border-mint/40 bg-mint/5 px-3 py-1.5 text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+              activeProps={{ className: "bg-mint text-primary-foreground" }}
+            >
+              Hire me
+            </Link>
             <a
               href={resumeAsset.url}
               download="Sahil_Siddiqui_Resume.pdf"
-              className="inline-flex items-center gap-1.5 rounded-full border border-mint/40 bg-mint/5 px-3 py-1.5 text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+              className="transition-colors hover:text-mint"
             >
               Resume ↓
             </a>

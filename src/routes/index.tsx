@@ -134,6 +134,100 @@ function ProjectCard({
   );
 }
 
+function formatDate(iso: string): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function WritingSkeleton() {
+  return (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="h-48 animate-pulse rounded-2xl border border-border bg-surface/60"
+        />
+      ))}
+    </div>
+  );
+}
+
+function ArticleCard({ post }: { post: MediumPost }) {
+  return (
+    <a
+      href={post.link}
+      target="_blank"
+      rel="noreferrer"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-0.5 hover:border-mint/40 hover:shadow-[0_24px_60px_-30px_oklch(0.82_0.18_165/0.45)]"
+    >
+      {post.thumbnail && (
+        <div className="aspect-[16/9] w-full overflow-hidden bg-surface-2">
+          <img
+            src={post.thumbnail}
+            alt=""
+            loading="lazy"
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+          <span>{formatDate(post.pubDate)}</span>
+          <span className="text-muted-foreground transition-colors group-hover:text-mint">↗</span>
+        </div>
+        <h3 className="mt-3 text-lg font-medium leading-snug tracking-tight line-clamp-2">
+          {post.title}
+        </h3>
+        <p className="mt-3 text-sm text-muted-foreground line-clamp-3">{post.excerpt}</p>
+        {post.categories.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {post.categories.slice(0, 3).map((c) => (
+              <span
+                key={c}
+                className="rounded-md border border-border bg-surface-2 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground"
+              >
+                {c}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </a>
+  );
+}
+
+function WritingList() {
+  const { data: posts } = useSuspenseQuery(mediumPostsQuery);
+
+  if (!posts || posts.length === 0) {
+    return (
+      <div className="rounded-2xl border border-dashed border-border bg-surface/40 p-8 text-center text-sm text-muted-foreground">
+        No posts yet. Head over to{" "}
+        <a
+          href={MEDIUM_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-mint hover:underline"
+        >
+          Medium
+        </a>{" "}
+        — new articles sync here automatically.
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((p) => (
+        <ArticleCard key={p.link} post={p} />
+      ))}
+    </div>
+  );
+}
+
+
 function Portfolio() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-mint/30 selection:text-mint-glow">

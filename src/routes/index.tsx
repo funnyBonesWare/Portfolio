@@ -695,7 +695,7 @@ function Home() {
       <ProjectsSection />
       <StackSection />
       <WritingSection />
-      <ContactSection />
+      <HireMeSection />
     </>
   );
 }

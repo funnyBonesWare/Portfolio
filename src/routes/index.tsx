@@ -339,48 +339,73 @@ function repoStat(repo: GithubRepo): string {
 
 function FeaturedProject({ p }: { p: GithubRepo }) {
   return (
-    <a
-      href={p.url}
-      target="_blank"
-      rel="noreferrer"
-      className="group relative flex flex-col justify-between overflow-hidden border border-white/10 bg-surface p-8 transition-all duration-300 hover:border-mint/40 sm:p-10"
-    >
+    <article className="group relative flex flex-col justify-between overflow-hidden border border-white/10 bg-surface p-8 transition-all duration-300 hover:border-mint/40 sm:p-10">
       <div className="absolute inset-0 grid-bg opacity-20 transition-opacity group-hover:opacity-40" />
       <div className="absolute -right-16 -top-16 size-56 rounded-full bg-mint/15 blur-3xl transition-opacity group-hover:opacity-80" />
       <div className="relative">
         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.28em]">
           <span className="text-mint">Featured — {p.language}</span>
-          <span className="text-muted-foreground transition-colors group-hover:text-mint">↗</span>
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${p.display} on GitHub`}
+            className="text-muted-foreground transition-colors hover:text-mint"
+          >
+            Code ↗
+          </a>
         </div>
-        <h3 className="mt-6 text-3xl font-light tracking-tight sm:text-4xl">{p.display}</h3>
+        <h3 className="mt-6 text-3xl font-light tracking-tight sm:text-4xl">
+          <a href={p.url} target="_blank" rel="noreferrer" className="hover:text-mint">
+            {p.display}
+          </a>
+        </h3>
         {p.description && (
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             {p.description}
           </p>
+        )}
+        {p.demoUrl && (
+          <a
+            href={p.demoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="relative mt-6 inline-flex items-center gap-2 border border-mint/50 bg-mint/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+          >
+            Live demo
+            <span>↗</span>
+          </a>
         )}
       </div>
       <div className="relative mt-10 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground/80">
         <span>github.com/funnyBonesWare/{p.name}</span>
         <span className="text-mint/80">{repoStat(p)}</span>
       </div>
-    </a>
+    </article>
   );
 }
 
 function SubProject({ p }: { p: GithubRepo }) {
   return (
-    <a
-      href={p.url}
-      target="_blank"
-      rel="noreferrer"
-      className="group flex flex-col justify-between border border-white/10 bg-surface p-6 transition-colors hover:border-mint/40"
-    >
+    <article className="group flex flex-col justify-between border border-white/10 bg-surface p-6 transition-colors hover:border-mint/40">
       <div>
         <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em]">
           <span className="text-mint">{p.language}</span>
-          <span className="text-muted-foreground transition-colors group-hover:text-mint">↗</span>
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${p.display} on GitHub`}
+            className="text-muted-foreground transition-colors hover:text-mint"
+          >
+            Code ↗
+          </a>
         </div>
-        <h3 className="mt-4 text-lg font-medium tracking-tight">{p.display}</h3>
+        <h3 className="mt-4 text-lg font-medium tracking-tight">
+          <a href={p.url} target="_blank" rel="noreferrer" className="hover:text-mint">
+            {p.display}
+          </a>
+        </h3>
         {p.description ? (
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">
             {p.description}
@@ -388,12 +413,22 @@ function SubProject({ p }: { p: GithubRepo }) {
         ) : (
           <p className="mt-3 text-sm italic text-muted-foreground/60">No description.</p>
         )}
+        {p.demoUrl && (
+          <a
+            href={p.demoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mint hover:underline"
+          >
+            Live demo ↗
+          </a>
+        )}
       </div>
       <div className="mt-6 flex items-center justify-between font-mono text-[10px] text-muted-foreground/70">
         <span>/{p.name}</span>
         <span>{repoStat(p)}</span>
       </div>
-    </a>
+    </article>
   );
 }
 

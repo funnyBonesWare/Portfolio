@@ -638,12 +638,30 @@ function WritingList() {
     );
   }
 
+  const visible = posts.slice(0, 4);
+  const hasMore = posts.length > 4;
+
   return (
-    <div className="border-b border-white/10">
-      {posts.map((p) => (
-        <ArticleRow key={p.link} post={p} />
-      ))}
-    </div>
+    <>
+      <div className="border-b border-white/10">
+        {visible.map((p) => (
+          <ArticleRow key={p.link} post={p} />
+        ))}
+      </div>
+      {hasMore && (
+        <div className="mt-8 flex justify-center">
+          <a
+            href={MEDIUM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-2 border border-mint/40 bg-mint/5 px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+          >
+            Read all {posts.length} posts on Medium
+            <span className="transition-transform group-hover:translate-x-0.5">↗</span>
+          </a>
+        </div>
+      )}
+    </>
   );
 }
 

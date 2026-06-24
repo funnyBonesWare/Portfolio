@@ -59,7 +59,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-12 sm:py-16">{children}</main>
+      <main key={pathname} className="route-transition mx-auto max-w-6xl px-6 py-12 sm:py-16">{children}</main>
 
       <footer className="mx-auto mt-16 flex max-w-6xl flex-col items-start justify-between gap-3 border-t border-border px-6 py-8 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center">
         <div>© {new Date().getFullYear()} Sahil Siddiqui · Bengaluru</div>

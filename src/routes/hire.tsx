@@ -173,7 +173,7 @@ function HirePage() {
         <Card title="Logistics">
           <ul className="space-y-2">
             <li>• Based in Bengaluru, India 🇮🇳</li>
-            <li>• Notice period: 4 weeks</li>
+            <li>• Notice period: 2 Month</li>
             <li>• Compensation: market-rate Senior/Staff — happy to share specifics on a call</li>
             <li>• Work auth: India; open to EOR / contractor setups for global teams</li>
           </ul>

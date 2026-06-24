@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
 import { Cloud, Database, GitPullRequest, KanbanSquare, Route as RouteIcon, Sigma, Users, Table2 } from "lucide-react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { featuredProjects } from "@/data/projects";
 
-const HeroScene = lazy(() => import("@/components/HeroScene"));
 const GITHUB_URL = "https://github.com/funnyBonesWare";
 const LINKEDIN_URL = "https://www.linkedin.com/in/sahil-siddiqui-8416b8195/";
 
@@ -189,15 +187,7 @@ function Portfolio() {
             {/* 3D Canvas + Portrait column */}
             <div className="relative h-[420px] w-full sm:h-[500px] lg:h-[560px]">
               <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
-              <div className="absolute inset-0 [perspective:1200px]">
-                <Suspense
-                  fallback={
-                    <div className="size-full rounded-3xl bg-gradient-to-br from-mint/10 via-transparent to-transparent" />
-                  }
-                >
-                  <HeroScene />
-                </Suspense>
-              </div>
+              <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-mint/10 via-transparent to-transparent" />
 
               {/* Portrait — floating glass frame over the 3D scene */}
               <div className="absolute inset-0 flex items-center justify-center">

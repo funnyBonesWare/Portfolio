@@ -5,7 +5,7 @@
 ## Pages
 
 - [Home](/): Hero, key metrics, experience, projects, stack, writing, and contact — all on one page.
-- [Hire me](/hire): Recruiter brief — availability, role fit, stack, recent impact, comp, and contact for senior/staff frontend roles.
+
 - [Senior Frontend Interview Guide](/blog/senior-frontend-interview-guide): How to answer senior-level front end interview questions like an architect — state management patterns, performance optimization, and architectural trade-offs.
 
 ## Sections (anchors on /)

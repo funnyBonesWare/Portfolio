@@ -1,11 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
 import { Cloud, Database, GitPullRequest, KanbanSquare, Route as RouteIcon, Sigma, Users, Table2 } from "lucide-react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { featuredProjects } from "@/data/projects";
 
-const HeroScene = lazy(() => import("@/components/HeroScene"));
 const GITHUB_URL = "https://github.com/funnyBonesWare";
 const LINKEDIN_URL = "https://www.linkedin.com/in/sahil-siddiqui-8416b8195/";
 

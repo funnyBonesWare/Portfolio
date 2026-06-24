@@ -28,7 +28,10 @@ export const Route = createFileRoute("/writing")({
       },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(mediumPostsQuery),
+  loader: ({ context }) => {
+    // Fire-and-forget: don't block navigation on Medium RSS; Suspense shows skeleton.
+    void context.queryClient.prefetchQuery(mediumPostsQuery);
+  },
   component: WritingPage,
   errorComponent: ({ error }) => (
     <div className="p-6 font-mono text-sm text-destructive">{error.message}</div>

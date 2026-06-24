@@ -494,6 +494,43 @@ function Portfolio() {
 
         </section>
 
+        {/* Writing — auto-synced from Medium RSS */}
+        <section id="writing" className="mt-24">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+                03 · writing
+              </div>
+              <h2 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">
+                Latest from Medium
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Auto-synced from{" "}
+                <a
+                  href={MEDIUM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-mint hover:underline"
+                >
+                  @sahilsamimsiddiqui
+                </a>{" "}
+                — new posts appear here within minutes of publishing.
+              </p>
+            </div>
+            <a
+              href={MEDIUM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-mint sm:inline-flex"
+            >
+              All posts ↗
+            </a>
+          </div>
+          <Suspense fallback={<WritingSkeleton />}>
+            <WritingList />
+          </Suspense>
+        </section>
+
         {/* Contact */}
         <section id="contact" className="mt-24">
           <div className="relative overflow-hidden rounded-3xl border border-mint/30 bg-surface p-8 sm:p-14">

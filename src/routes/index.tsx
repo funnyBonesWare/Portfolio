@@ -14,7 +14,7 @@ import {
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { PageHeader } from "@/components/portfolio/PageHeader";
-import { featuredProjects } from "@/data/projects";
+import { getGithubRepos, type GithubRepo } from "@/lib/github.functions";
 import { getMediumPosts, type MediumPost } from "@/lib/medium.functions";
 import {
   EMAIL,

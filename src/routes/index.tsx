@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { Cloud, GitPullRequest, KanbanSquare, Users, Table2 } from "lucide-react";
+import { Cloud, Database, GitPullRequest, KanbanSquare, Route as RouteIcon, Sigma, Users, Table2 } from "lucide-react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
 import { featuredProjects } from "@/data/projects";
@@ -389,10 +389,6 @@ function Portfolio() {
                 Jest: "jest",
                 RTL: "testinglibrary",
                 ESLint: "eslint",
-                "AWS S3": "amazonwebservices",
-                CloudFront: "amazonwebservices",
-                "Route 53": "amazonwebservices",
-                Lambda: "amazonwebservices",
                 "GitHub Actions": "githubactions",
                 "GitLab CI": "gitlab",
                 Vercel: "vercel",
@@ -403,6 +399,10 @@ function Portfolio() {
               };
               const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
                 "AG Grid": Table2,
+                "AWS S3": Database,
+                CloudFront: Cloud,
+                "Route 53": RouteIcon,
+                Lambda: Sigma,
                 "Code Reviews": GitPullRequest,
                 "Agile/Scrum": KanbanSquare,
                 Mentorship: Users,

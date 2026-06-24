@@ -66,7 +66,7 @@ function isLikelyDemoUrl(url: string): boolean {
 }
 
 function extractDemoFromReadme(md: string): string | null {
-  // 1) Look for markdown links whose label mentions demo / live / preview / try / website
+  // 1) Markdown links whose label mentions demo / live / preview / website
   const linkRe = /\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
   const labelHints = /(demo|live|preview|try it|website|deployed|visit|launch)/i;
   let m: RegExpExecArray | null;
@@ -74,12 +74,16 @@ function extractDemoFromReadme(md: string): string | null {
     const [, label, href] = m;
     if (labelHints.test(label) && isLikelyDemoUrl(href)) return href;
   }
-  // 2) Fall back to a section labeled Demo / Live / Preview
+  // 2) Plain-text patterns: "Demo: URL", "Demo -> URL", "Live: URL", etc.
+  const plainRe = /(demo|live|preview|website|deployed)\b[^\n]{0,40}?(https?:\/\/[^\s)>\]]+)/gi;
+  while ((m = plainRe.exec(md))) {
+    if (isLikelyDemoUrl(m[2])) return m[2];
+  }
+  // 3) Section labeled Demo / Live / Preview — first URL after it
   const sectionRe = /(?:^|\n)\s*#{1,6}\s*(demo|live|preview|website)[^\n]*\n([\s\S]{0,400})/i;
   const sec = md.match(sectionRe);
   if (sec) {
-    const urlRe = /https?:\/\/[^\s)>\]]+/g;
-    const urls = sec[2].match(urlRe) ?? [];
+    const urls = sec[2].match(/https?:\/\/[^\s)>\]]+/g) ?? [];
     for (const u of urls) if (isLikelyDemoUrl(u)) return u;
   }
   return null;

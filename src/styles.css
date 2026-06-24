@@ -115,3 +115,73 @@
 @utility live-dot {
   animation: pulse-dot 2s ease-in-out infinite;
 }
+
+/* ===== Hero ambient animation (CSS only, GPU-friendly) ===== */
+@keyframes hero-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes hero-orbit-reverse {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to   { transform: translate(-50%, -50%) rotate(0deg); }
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50%      { transform: translateY(-14px) translateX(6px); }
+}
+@keyframes hero-glow {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.85; transform: translate(-50%, -50%) scale(1.08); }
+}
+@keyframes hero-scan {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@utility hero-orbit-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 9999px;
+  border: 1px dashed color-mix(in oklab, var(--mint) 35%, transparent);
+  transform: translate(-50%, -50%);
+  animation: hero-orbit 28s linear infinite;
+  will-change: transform;
+}
+@utility hero-orbit-ring-2 {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--mint-glow) 20%, transparent);
+  transform: translate(-50%, -50%);
+  animation: hero-orbit-reverse 44s linear infinite;
+  will-change: transform;
+}
+@utility hero-glow-blob {
+  position: absolute;
+  top: 50%; left: 50%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--mint) 55%, transparent) 0%, transparent 70%);
+  filter: blur(40px);
+  animation: hero-glow 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@utility hero-float {
+  animation: hero-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+@utility hero-scan-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--mint-glow) 50%, transparent), transparent);
+  height: 30%;
+  animation: hero-scan 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-ring, .hero-orbit-ring-2, .hero-glow-blob, .hero-float, .hero-scan-line {
+    animation: none !important;
+  }
+}

@@ -321,10 +321,23 @@ function WorkSection() {
 }
 
 // =========================================================================
-// Projects — featured + sub-grid
+// Projects — auto-synced from GitHub
 // =========================================================================
 
-function FeaturedProject({ p }: { p: (typeof featuredProjects)[number] }) {
+function repoStat(repo: GithubRepo): string {
+  const bits: string[] = [];
+  if (repo.stars > 0) bits.push(`★ ${repo.stars}`);
+  if (repo.forks > 0) bits.push(`⑂ ${repo.forks}`);
+  bits.push(
+    new Date(repo.pushedAt).toLocaleDateString("en-US", {
+      month: "short",
+      year: "numeric",
+    }),
+  );
+  return bits.join("  ·  ");
+}
+
+function FeaturedProject({ p }: { p: GithubRepo }) {
   return (
     <a
       href={p.url}
@@ -339,19 +352,22 @@ function FeaturedProject({ p }: { p: (typeof featuredProjects)[number] }) {
           <span className="text-mint">Featured — {p.language}</span>
           <span className="text-muted-foreground transition-colors group-hover:text-mint">↗</span>
         </div>
-        <h3 className="mt-6 text-3xl font-light tracking-tight sm:text-4xl">{p.name}</h3>
-        <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          {p.description}
-        </p>
+        <h3 className="mt-6 text-3xl font-light tracking-tight sm:text-4xl">{p.display}</h3>
+        {p.description && (
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {p.description}
+          </p>
+        )}
       </div>
-      <div className="relative mt-10 font-mono text-[11px] text-muted-foreground/80">
-        github.com/funnyBonesWare/{p.name.toLowerCase().replace(/\s/g, "")}
+      <div className="relative mt-10 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-muted-foreground/80">
+        <span>github.com/funnyBonesWare/{p.name}</span>
+        <span className="text-mint/80">{repoStat(p)}</span>
       </div>
     </a>
   );
 }
 
-function SubProject({ p }: { p: (typeof featuredProjects)[number] }) {
+function SubProject({ p }: { p: GithubRepo }) {
   return (
     <a
       href={p.url}
@@ -364,22 +380,96 @@ function SubProject({ p }: { p: (typeof featuredProjects)[number] }) {
           <span className="text-mint">{p.language}</span>
           <span className="text-muted-foreground transition-colors group-hover:text-mint">↗</span>
         </div>
-        <h3 className="mt-4 text-lg font-medium tracking-tight">{p.name}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">
-          {p.description}
-        </p>
+        <h3 className="mt-4 text-lg font-medium tracking-tight">{p.display}</h3>
+        {p.description ? (
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground line-clamp-3">
+            {p.description}
+          </p>
+        ) : (
+          <p className="mt-3 text-sm italic text-muted-foreground/60">No description.</p>
+        )}
       </div>
-      <div className="mt-6 font-mono text-[10px] text-muted-foreground/70">
-        /{p.name.toLowerCase().replace(/\s/g, "")}
+      <div className="mt-6 flex items-center justify-between font-mono text-[10px] text-muted-foreground/70">
+        <span>/{p.name}</span>
+        <span>{repoStat(p)}</span>
       </div>
     </a>
   );
 }
 
-function ProjectsSection() {
-  const [featured, ...rest] = featuredProjects;
+function ProjectsSkeleton() {
+  return (
+    <div className="grid gap-4 lg:grid-cols-3">
+      <div className="h-72 animate-pulse border border-white/10 bg-surface/40 lg:col-span-2" />
+      <div className="grid gap-4">
+        <div className="h-32 animate-pulse border border-white/10 bg-surface/40" />
+        <div className="h-32 animate-pulse border border-white/10 bg-surface/40" />
+      </div>
+    </div>
+  );
+}
+
+function ProjectsList() {
+  const { data: repos } = useSuspenseQuery(githubReposQuery);
+
+  if (!repos || repos.length === 0) {
+    return (
+      <div className="border border-dashed border-white/15 bg-surface/40 p-8 text-center text-sm text-muted-foreground">
+        Couldn't reach GitHub right now. Browse repos directly at{" "}
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-mint hover:underline"
+        >
+          github.com/funnyBonesWare
+        </a>
+        .
+      </div>
+    );
+  }
+
+  const [featured, ...rest] = repos;
   const visibleRest = rest.slice(0, 3);
-  const hasMore = featuredProjects.length > 4;
+  const hasMore = repos.length > 4;
+
+  return (
+    <>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <FeaturedProject p={featured} />
+        </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          {visibleRest.slice(0, 2).map((p) => (
+            <SubProject key={p.name} p={p} />
+          ))}
+        </div>
+        {visibleRest[2] && (
+          <div className="lg:col-span-3">
+            <SubProject p={visibleRest[2]} />
+          </div>
+        )}
+      </div>
+
+      {hasMore && (
+        <div className="mt-8 flex justify-center">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+            onClick={openTopLevel(GITHUB_URL)}
+            className="group inline-flex items-center gap-2 border border-mint/40 bg-mint/5 px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
+          >
+            View all {repos.length} repos on GitHub
+            <span className="transition-transform group-hover:translate-x-0.5">↗</span>
+          </a>
+        </div>
+      )}
+    </>
+  );
+}
+
+function ProjectsSection() {
   return (
     <section id="projects" className="mt-32 scroll-mt-24">
       <PageHeader
@@ -391,7 +481,7 @@ function ProjectsSection() {
         }
         description={
           <>
-            Selected repos from{" "}
+            Auto-synced from{" "}
             <a
               href={GITHUB_URL}
               target="_blank"
@@ -401,47 +491,19 @@ function ProjectsSection() {
             >
               github.com/funnyBonesWare
             </a>
-            .
+            {" "}— ranked by stars and recency, refreshed every few minutes.
           </>
         }
-        right={`${featuredProjects.length} repos`}
+        right="Live · GitHub API"
       />
-
-      {featured ? (
-        <div className="grid gap-4 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <FeaturedProject p={featured} />
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {visibleRest.slice(0, 2).map((p) => (
-              <SubProject key={p.name} p={p} />
-            ))}
-          </div>
-          {visibleRest[2] && (
-            <div className="lg:col-span-3">
-              <SubProject p={visibleRest[2]} />
-            </div>
-          )}
-        </div>
-      ) : null}
-
-      {hasMore && (
-        <div className="mt-8 flex justify-center">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            onClick={openTopLevel(GITHUB_URL)}
-            className="group inline-flex items-center gap-2 border border-mint/40 bg-mint/5 px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
-          >
-            View all {featuredProjects.length} repos on GitHub
-            <span className="transition-transform group-hover:translate-x-0.5">↗</span>
-          </a>
-        </div>
-      )}
+      <Suspense fallback={<ProjectsSkeleton />}>
+        <ProjectsList />
+      </Suspense>
     </section>
   );
 }
+
+
 
 // =========================================================================
 // Stack — dense chip wall

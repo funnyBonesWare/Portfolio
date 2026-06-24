@@ -1,0 +1,15 @@
+# Sahil Siddiqui — Senior Frontend Developer
+
+> Portfolio of Sahil Siddiqui, a Senior Frontend Developer & JavaScript Architect with 6+ years building scalable React/TypeScript apps. Based in Bengaluru, currently leading the frontend at Elocity for a real-time EV charging platform used by 20+ global operators.
+
+## Pages
+
+- [Home](/): Hero, key metrics, experience, projects, stack, writing, and contact — all on one page.
+
+## Sections (anchors on /)
+
+- [Work](/#work): Senior Frontend Developer at Elocity Technologies (2022–present) and Project Engineer at Wipro (2019–2022).
+- [Projects](/#projects): Selected open-source repos from github.com/funnyBonesWare.
+- [Stack](/#stack): React, TypeScript, Redux, Next.js, TanStack, Material-UI, Tailwind, AG Grid, AWS, GitHub Actions, and more.
+- [Writing](/#writing): Latest articles auto-synced from medium.com/@sahilsamimsiddiqui.
+- [Contact](/#contact): Email, phone, GitHub, LinkedIn, and résumé download.

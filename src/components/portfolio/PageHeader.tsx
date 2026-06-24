@@ -17,9 +17,9 @@ export function PageHeader({
         <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
           {eyebrow}
         </div>
-        <h1 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl">
+        <h2 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl md:text-5xl">
           {title}
-        </h1>
+        </h2>
         {description && (
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
             {description}

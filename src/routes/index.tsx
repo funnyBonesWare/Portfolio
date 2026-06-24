@@ -411,6 +411,7 @@ function ProjectsSkeleton() {
 
 function ProjectsList() {
   const { data: repos } = useSuspenseQuery(githubReposQuery);
+  const [showAll, setShowAll] = useState(false);
 
   if (!repos || repos.length === 0) {
     return (
@@ -429,9 +430,14 @@ function ProjectsList() {
     );
   }
 
-  const [featured, ...rest] = repos;
+  const starred = repos.filter((r) => r.stars > 0);
+  // Fallback: if no starred repos yet, show the 4 most recent so the section isn't empty
+  const defaultRepos = starred.length > 0 ? starred : repos.slice(0, 4);
+  const visible = showAll ? repos : defaultRepos;
+  const hiddenCount = repos.length - visible.length;
+
+  const [featured, ...rest] = visible;
   const visibleRest = rest.slice(0, 3);
-  const hasMore = repos.length > 4;
 
   return (
     <>
@@ -449,20 +455,33 @@ function ProjectsList() {
             <SubProject p={visibleRest[2]} />
           </div>
         )}
+        {showAll &&
+          rest.slice(3).map((p) => (
+            <SubProject key={p.name} p={p} />
+          ))}
       </div>
 
-      {hasMore && (
+      {hiddenCount > 0 && !showAll && (
         <div className="mt-8 flex justify-center">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            onClick={openTopLevel(GITHUB_URL)}
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
             className="group inline-flex items-center gap-2 border border-mint/40 bg-mint/5 px-5 py-3 font-mono text-xs uppercase tracking-[0.22em] text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
           >
-            View all {repos.length} repos on GitHub
-            <span className="transition-transform group-hover:translate-x-0.5">↗</span>
-          </a>
+            Show {hiddenCount} more {hiddenCount === 1 ? "repo" : "repos"}
+            <span className="transition-transform group-hover:translate-x-0.5">↓</span>
+          </button>
+        </div>
+      )}
+      {showAll && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(false)}
+            className="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground hover:text-mint"
+          >
+            Show less ↑
+          </button>
         </div>
       )}
     </>

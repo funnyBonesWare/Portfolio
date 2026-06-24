@@ -5,6 +5,7 @@
 ## Pages
 
 - [Home](/): Hero, key metrics, experience, projects, stack, writing, and contact — all on one page.
+- [Senior Frontend Interview Guide](/blog/senior-frontend-interview-guide): How to answer senior-level front end interview questions like an architect — state management patterns, performance optimization, and architectural trade-offs.
 
 ## Sections (anchors on /)
 

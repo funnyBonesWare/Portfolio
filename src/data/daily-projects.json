@@ -3,7 +3,7 @@
     "slug": "render-detective",
     "title": "Render Detective",
     "summary": "A browser puzzle where you guess which React components re-render, then real React gives the verdict.",
-    "demo": "https://sahil-render-detective.netlify.app",
+    "demo": "https://render-detective.sahilsiddiqui.xyz",
     "repo": "https://github.com/funnyBonesWare/render-detective",
     "date": "2026-12-22",
     "tags": ["React", "TypeScript", "Game"],

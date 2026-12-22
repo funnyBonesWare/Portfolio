@@ -92,9 +92,9 @@ function extractDemoFromReadme(md: string): string | null {
 async function fetchDemoUrl(repo: string, homepage: string | null): Promise<string | null> {
   if (homepage && isLikelyDemoUrl(homepage)) return homepage;
   try {
+    // raw.githubusercontent.com doesn't count against the API's 60 requests/hour limit.
     const res = await fetch(
-      `https://api.github.com/repos/${GITHUB_USER}/${repo}/readme`,
-      { headers: { ...GH_HEADERS, Accept: "application/vnd.github.raw" } },
+      `https://raw.githubusercontent.com/${GITHUB_USER}/${repo}/HEAD/README.md`,
     );
     if (!res.ok) return null;
     const md = await res.text();
@@ -119,7 +119,7 @@ export const getGithubRepos = createServerFn({ method: "GET" }).handler(
           return new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime();
         });
 
-      // Fetch demo URL for top 10 only — avoids GitHub rate limits.
+      // Fetch demo URL for top 10 only — keeps page loads fast.
       const TOP = 10;
       const demoUrls = await Promise.all(
         filtered.slice(0, TOP).map((r) => fetchDemoUrl(r.name, r.homepage)),

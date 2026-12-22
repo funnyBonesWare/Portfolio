@@ -26,14 +26,25 @@ import {
 
 const mediumPostsQuery = queryOptions({
   queryKey: ["medium-posts"],
-  queryFn: () => getMediumPosts(),
+  // An empty result means the fetch failed: keep what we already have.
+  queryFn: async ({ client }) => {
+    const posts = await getMediumPosts();
+    return posts.length > 0
+      ? posts
+      : (client.getQueryData<MediumPost[]>(["medium-posts"]) ?? posts);
+  },
   staleTime: 1000 * 60 * 10,
   gcTime: 1000 * 60 * 60,
 });
 
 const githubReposQuery = queryOptions({
   queryKey: ["github-repos"],
-  queryFn: () => getGithubRepos(),
+  queryFn: async ({ client }) => {
+    const repos = await getGithubRepos();
+    return repos.length > 0
+      ? repos
+      : (client.getQueryData<GithubRepo[]>(["github-repos"]) ?? repos);
+  },
   staleTime: 1000 * 60,
   gcTime: 1000 * 60 * 60,
 });
@@ -55,10 +66,22 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  loader: ({ context }) => {
-    void context.queryClient.prefetchQuery(mediumPostsQuery);
-    void context.queryClient.prefetchQuery(githubReposQuery);
+  // Returned so the browser hydrates with the server's data instead of refetching it.
+  loader: async ({ context }) => {
+    const [posts, repos] = await Promise.all([
+      context.queryClient.ensureQueryData(mediumPostsQuery),
+      context.queryClient.ensureQueryData(githubReposQuery),
+    ]);
+    return { posts, repos };
   },
+  // Let Netlify's CDN reuse the page, but never one where a fetch failed.
+  headers: ({ loaderData }): Record<string, string> =>
+    loaderData?.posts.length && loaderData.repos.length
+      ? {
+          "Netlify-CDN-Cache-Control":
+            "public, durable, s-maxage=600, stale-while-revalidate=86400",
+        }
+      : {},
   component: Home,
 });
 
@@ -331,6 +354,7 @@ function repoStat(repo: GithubRepo): string {
     new Date(repo.pushedAt).toLocaleDateString("en-US", {
       month: "short",
       year: "numeric",
+      timeZone: "UTC",
     }),
   );
   return bits.join("  ·  ");
@@ -444,7 +468,8 @@ function ProjectsSkeleton() {
 }
 
 function ProjectsList() {
-  const { data: repos } = useSuspenseQuery(githubReposQuery);
+  const { repos: initialData } = Route.useLoaderData();
+  const { data: repos } = useSuspenseQuery({ ...githubReposQuery, initialData });
   const [showAll, setShowAll] = useState(false);
 
   if (!repos || repos.length === 0) {
@@ -710,7 +735,12 @@ function formatDate(iso: string): string {
   if (!iso) return "";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC", // same date on the server and in every visitor's browser
+  });
 }
 
 function WritingSkeleton() {
@@ -762,7 +792,8 @@ function ArticleRow({ post }: { post: MediumPost }) {
 }
 
 function WritingList() {
-  const { data: posts } = useSuspenseQuery(mediumPostsQuery);
+  const { posts: initialData } = Route.useLoaderData();
+  const { data: posts } = useSuspenseQuery({ ...mediumPostsQuery, initialData });
 
   if (!posts || posts.length === 0) {
     return (

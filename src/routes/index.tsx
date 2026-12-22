@@ -11,8 +11,7 @@ import {
   Table2,
   Users,
 } from "lucide-react";
-import resumeAsset from "@/assets/resume.pdf.asset.json";
-import portraitAsset from "@/assets/sahil-portrait.jpeg.asset.json";
+import { PORTRAIT_URL, RESUME_URL } from "@/lib/assets";
 import { PageHeader } from "@/components/portfolio/PageHeader";
 import { getGithubRepos, type GithubRepo } from "@/lib/github.functions";
 import { getMediumPosts, type MediumPost } from "@/lib/medium.functions";
@@ -108,7 +107,7 @@ function HeroSection() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
-              href={resumeAsset.url}
+              href={RESUME_URL}
               download="Sahil_Siddiqui_Resume.pdf"
               className="inline-flex items-center gap-2 bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
             >
@@ -130,7 +129,7 @@ function HeroSection() {
             <div className="relative mb-8 overflow-hidden border border-white/10 bg-surface">
               <div className="absolute inset-0 grid-bg opacity-30" />
               <img
-                src={portraitAsset.url}
+                src={PORTRAIT_URL}
                 alt="Sahil Siddiqui — Senior Frontend Developer"
                 width={320}
                 height={400}

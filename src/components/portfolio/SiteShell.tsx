@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import resumeAsset from "@/assets/resume.pdf.asset.json";
+import { RESUME_URL } from "@/lib/assets";
 
 const navItems = [
   { href: "#work", label: "Work", num: "02" },
@@ -51,7 +51,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </a>
             ))}
             <a
-              href={resumeAsset.url}
+              href={RESUME_URL}
               download="Sahil_Siddiqui_Resume.pdf"
               className="inline-flex items-center gap-1.5 border border-mint/40 bg-mint/5 px-3 py-1.5 text-mint transition-colors hover:bg-mint hover:text-primary-foreground"
             >

@@ -1,6 +1,7 @@
 [
   {
     "slug": "render-detective",
+    "type": "app",
     "title": "Render Detective",
     "summary": "A browser puzzle where you guess which React components re-render, then real React gives the verdict.",
     "demo": "https://render-detective.sahilsiddiqui.xyz",

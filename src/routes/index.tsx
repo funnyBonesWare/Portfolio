@@ -2,12 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AiProjects } from "@/components/portfolio/AiProjects";
 import { Contact } from "@/components/portfolio/Contact";
 import { Cover } from "@/components/portfolio/Cover";
-import { DailyBuilds } from "@/components/portfolio/DailyBuilds";
 import { GithubProjects } from "@/components/portfolio/GithubProjects";
+import { ProjectList } from "@/components/portfolio/ProjectList";
 import { Section } from "@/components/portfolio/Section";
 import { Skills } from "@/components/portfolio/Skills";
 import { Work } from "@/components/portfolio/Work";
 import { Writing } from "@/components/portfolio/Writing";
+import { hasPlugins } from "@/data/daily-projects";
 import { PAGE_TITLE, SUMMARY } from "@/data/resume";
 import { SITE_URL } from "@/lib/portfolio-constants";
 import { githubReposQuery, mediumPostsQuery } from "@/lib/queries";
@@ -49,10 +50,17 @@ function Home() {
       <Cover />
       <Work />
       <AiProjects />
-      <Section id="builds" title="Builds">
-        <DailyBuilds />
-        <GithubProjects repos={repos} />
+      <Section id="web-apps" title="Web apps">
+        <ProjectList type="app" />
+        <div className="mt-14">
+          <GithubProjects repos={repos} />
+        </div>
       </Section>
+      {hasPlugins && (
+        <Section id="plugins" title="Plugins">
+          <ProjectList type="plugin" />
+        </Section>
+      )}
       <Skills />
       <Writing posts={posts} />
       <Contact />

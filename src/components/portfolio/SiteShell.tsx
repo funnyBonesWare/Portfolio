@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { hasPlugins } from "@/data/daily-projects";
 import { RESUME_URL } from "@/lib/assets";
 
 const navItems = [
   { href: "/#work", label: "Work" },
   { href: "/#ai-projects", label: "AI projects" },
-  { href: "/#builds", label: "Builds" },
+  { href: "/#web-apps", label: "Web apps" },
+  ...(hasPlugins ? [{ href: "/#plugins", label: "Plugins" }] : []),
   { href: "/#skills", label: "Skills" },
   { href: "/#writing", label: "Writing" },
   { href: "/#contact", label: "Contact" },

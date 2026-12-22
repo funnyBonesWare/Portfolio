@@ -1,9 +1,13 @@
 import { AI_PROJECTS } from "@/data/resume";
+import { ProjectList } from "./ProjectList";
 import { Section } from "./Section";
 
 export function AiProjects() {
   return (
     <Section id="ai-projects" title="AI projects">
+      <div className="mb-4 empty:hidden">
+        <ProjectList type="ai" />
+      </div>
       <ul className="grid gap-4 md:grid-cols-3">
         {AI_PROJECTS.map((project) => (
           <li key={project.title} className="flex flex-col border border-white/10 bg-surface p-6">

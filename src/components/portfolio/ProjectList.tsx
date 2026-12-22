@@ -1,23 +1,7 @@
 import { useState } from "react";
-import data from "@/data/daily-projects.json";
+import { projectsOfType, type DailyProject, type ProjectType } from "@/data/daily-projects";
 import { secondaryButton, textLink } from "./ui";
 
-export type DailyProject = {
-  slug: string;
-  title: string;
-  summary: string;
-  demo: string;
-  repo: string;
-  date: string;
-  tags: string[];
-  featured: boolean;
-};
-
-export const dailyProjects = data as DailyProject[];
-
-const newestFirst = [...dailyProjects].sort((a, b) => b.date.localeCompare(a.date));
-const featured = newestFirst.filter((p) => p.featured).slice(0, 3);
-const others = newestFirst.filter((p) => !featured.includes(p));
 const RECENT_COUNT = 6;
 
 function formatDay(date: string) {
@@ -31,7 +15,7 @@ function formatDay(date: string) {
   });
 }
 
-function BuildCard({ project, large = false }: { project: DailyProject; large?: boolean }) {
+function ProjectCard({ project, large = false }: { project: DailyProject; large?: boolean }) {
   return (
     <article
       className={`flex min-w-0 flex-col border bg-surface ${
@@ -70,24 +54,28 @@ function BuildCard({ project, large = false }: { project: DailyProject; large?: 
   );
 }
 
-export function DailyBuilds() {
+export function ProjectList({ type }: { type: ProjectType }) {
   const [showAll, setShowAll] = useState(false);
-  if (dailyProjects.length === 0) return null;
+  const projects = projectsOfType(type);
+  if (projects.length === 0) return null;
+
+  const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const others = projects.filter((p) => !featured.includes(p));
 
   const visible = showAll ? others : others.slice(0, RECENT_COUNT);
 
   return (
-    <div className="mb-14">
+    <div>
       {featured.length > 0 && (
         <div className="mb-4 grid gap-4">
           {featured.map((p) => (
-            <BuildCard key={p.slug} project={p} large />
+            <ProjectCard key={p.slug} project={p} large />
           ))}
         </div>
       )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((p) => (
-          <BuildCard key={p.slug} project={p} />
+          <ProjectCard key={p.slug} project={p} />
         ))}
       </div>
       {others.length > RECENT_COUNT && (
@@ -98,7 +86,7 @@ export function DailyBuilds() {
             onClick={() => setShowAll(!showAll)}
             className={secondaryButton}
           >
-            {showAll ? "Show fewer builds" : `Show ${others.length - RECENT_COUNT} more`}
+            {showAll ? "Show fewer" : `Show ${others.length - RECENT_COUNT} more`}
           </button>
         </div>
       )}

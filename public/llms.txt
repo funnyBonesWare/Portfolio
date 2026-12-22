@@ -4,14 +4,14 @@
 
 ## Pages
 
-- [Home](https://sahilsiddiqui.xyz/): Work, AI projects, builds, skills, writing and contact.
+- [Home](https://sahilsiddiqui.xyz/): Work, AI projects, web apps, skills, writing and contact.
 - [Senior Frontend Interview Guide](https://sahilsiddiqui.xyz/blog/senior-frontend-interview-guide): State management, performance and architectural trade-offs in senior frontend interviews.
 
 ## Sections
 
 - [Work](https://sahilsiddiqui.xyz/#work): Senior Frontend Developer at Elocity Technologies (Jan 2022 to present) and Project Engineer at Wipro (Oct 2019 to Jan 2022).
 - [AI projects](https://sahilsiddiqui.xyz/#ai-projects): Agentic RAG Document Assistant, Human Approval Agent, Web Search Agent.
-- [Builds](https://sahilsiddiqui.xyz/#builds): Public repos from github.com/funnyBonesWare.
+- [Web apps](https://sahilsiddiqui.xyz/#web-apps): Render Detective and public repos from github.com/funnyBonesWare.
 - [Skills](https://sahilsiddiqui.xyz/#skills): Frontend, AI and agents, system design and performance, testing and delivery.
 - [Writing](https://sahilsiddiqui.xyz/#writing): Articles from medium.com/@sahilsamimsiddiqui.
 - [Contact](https://sahilsiddiqui.xyz/#contact): Open to senior and staff roles, remote, with 2 months' notice.

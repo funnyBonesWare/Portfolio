@@ -3,7 +3,7 @@ import { Suspense, useState } from "react";
 import type { GithubRepo } from "@/lib/github.functions";
 import { GITHUB_URL, openTopLevel } from "@/lib/portfolio-constants";
 import { githubReposQuery } from "@/lib/queries";
-import { dailyProjects } from "./DailyBuilds";
+import { dailyProjects } from "@/data/daily-projects";
 import { textLink } from "./ui";
 
 const repoKey = (url: string) => url.toLowerCase().replace(/(\.git)?\/*$/, "");

@@ -1,17 +1,17 @@
-# Sahil Siddiqui — Senior Frontend Developer
+# Sahil Siddiqui | Senior Frontend Developer
 
-> Portfolio of Sahil Siddiqui, a Senior Frontend Developer & JavaScript Architect with 6+ years building scalable React/TypeScript apps. Based in Bengaluru, currently leading the frontend at Elocity for a real-time EV charging platform used by 20+ global operators.
+> Senior frontend developer with 7+ years in React and TypeScript. Real-time data UIs, frontend system design and AI agent interfaces. Leads the frontend of an EV charging platform used by 20+ charge point operators. Bengaluru, India.
 
 ## Pages
 
-- [Home](/): Hero, key metrics, experience, projects, stack, writing, and contact — all on one page.
+- [Home](https://sahilsiddiqui.xyz/): Work, AI projects, builds, skills, writing and contact.
+- [Senior Frontend Interview Guide](https://sahilsiddiqui.xyz/blog/senior-frontend-interview-guide): State management, performance and architectural trade-offs in senior frontend interviews.
 
-- [Senior Frontend Interview Guide](/blog/senior-frontend-interview-guide): How to answer senior-level front end interview questions like an architect — state management patterns, performance optimization, and architectural trade-offs.
+## Sections
 
-## Sections (anchors on /)
-
-- [Work](/#work): Senior Frontend Developer at Elocity Technologies (2022–present) and Project Engineer at Wipro (2019–2022).
-- [Projects](/#projects): Selected open-source repos from github.com/funnyBonesWare.
-- [Stack](/#stack): React, TypeScript, Redux, Next.js, TanStack, Material-UI, Tailwind, AG Grid, AWS, GitHub Actions, and more.
-- [Writing](/#writing): Latest articles auto-synced from medium.com/@sahilsamimsiddiqui.
-- [Contact](/#contact): Email, phone, GitHub, LinkedIn, and résumé download.
+- [Work](https://sahilsiddiqui.xyz/#work): Senior Frontend Developer at Elocity Technologies (Jan 2022 to present) and Project Engineer at Wipro (Oct 2019 to Jan 2022).
+- [AI projects](https://sahilsiddiqui.xyz/#ai-projects): Agentic RAG Document Assistant, Human Approval Agent, Web Search Agent.
+- [Builds](https://sahilsiddiqui.xyz/#builds): Public repos from github.com/funnyBonesWare.
+- [Skills](https://sahilsiddiqui.xyz/#skills): Frontend, AI and agents, system design and performance, testing and delivery.
+- [Writing](https://sahilsiddiqui.xyz/#writing): Articles from medium.com/@sahilsamimsiddiqui.
+- [Contact](https://sahilsiddiqui.xyz/#contact): Open to senior and staff roles, remote, with 2 months' notice.

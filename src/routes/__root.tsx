@@ -7,11 +7,13 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteShell } from "../components/portfolio/SiteShell";
+import { PAGE_TITLE, SUMMARY } from "../data/resume";
+import { PORTRAIT_URL } from "../lib/assets";
+import { GITHUB_URL, LINKEDIN_URL, MEDIUM_URL, SITE_URL } from "../lib/portfolio-constants";
 
 function NotFoundComponent() {
   return (
@@ -38,9 +40,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -78,22 +77,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sahil Siddiqui — Senior Frontend Developer" },
-      { name: "description", content: "Senior Frontend Developer & JavaScript Architect (6+ yrs). React, TypeScript, AWS. Building scalable, high-performance web applications from Bengaluru." },
+      { title: PAGE_TITLE },
+      { name: "description", content: SUMMARY },
       { name: "author", content: "Sahil Siddiqui" },
-      { property: "og:title", content: "Sahil Siddiqui — Senior Frontend Developer" },
-      { property: "og:description", content: "Senior Frontend Developer & JavaScript Architect (6+ yrs). React, TypeScript, AWS. Building scalable, high-performance web applications from Bengaluru." },
+      { property: "og:title", content: PAGE_TITLE },
+      { property: "og:description", content: SUMMARY },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: `${SITE_URL}${PORTRAIT_URL}` },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Sahil Siddiqui — Senior Frontend Developer" },
-      { name: "twitter:description", content: "Senior Frontend Developer & JavaScript Architect (6+ yrs). React, TypeScript, AWS. Building scalable, high-performance web applications from Bengaluru." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/30261300-9bab-40d7-a9ce-6735bb95e8ae" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/30261300-9bab-40d7-a9ce-6735bb95e8ae" },
+      { name: "twitter:title", content: PAGE_TITLE },
+      { name: "twitter:description", content: SUMMARY },
+      { name: "twitter:image", content: `${SITE_URL}${PORTRAIT_URL}` },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      },
       { rel: "stylesheet", href: appCss },
     ],
     scripts: [
@@ -104,25 +106,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@type": "Person",
           name: "Sahil Siddiqui",
           jobTitle: "Senior Frontend Developer",
-          description:
-            "Senior Frontend Developer & JavaScript Architect with 6+ years building scalable React/TypeScript apps. Currently leading frontend at Elocity for a real-time EV charging platform used by 20+ global operators.",
+          description: SUMMARY,
+          url: SITE_URL,
           address: {
             "@type": "PostalAddress",
             addressLocality: "Bengaluru",
             addressCountry: "IN",
           },
-          sameAs: [
-            "https://github.com/funnyBonesWare",
-            "https://www.linkedin.com/in/sahilsamimsiddiqui",
-            "https://medium.com/@sahilsamimsiddiqui",
-          ],
+          sameAs: [GITHUB_URL, LINKEDIN_URL, MEDIUM_URL],
           knowsAbout: [
             "React",
             "TypeScript",
-            "JavaScript",
-            "Frontend Architecture",
-            "Next.js",
-            "AWS",
+            "Real-time data UIs",
+            "Frontend system design",
+            "AI agent interfaces",
           ],
         }),
       },
@@ -131,9 +128,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Sahil Siddiqui — Senior Frontend Developer",
-          description:
-            "Portfolio of Sahil Siddiqui — Senior Frontend Developer & JavaScript Architect (6+ yrs). React, TypeScript, AWS.",
+          name: PAGE_TITLE,
+          url: SITE_URL,
+          description: SUMMARY,
           author: { "@type": "Person", name: "Sahil Siddiqui" },
         }),
       },

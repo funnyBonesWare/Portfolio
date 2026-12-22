@@ -70,7 +70,7 @@ export const getMediumPosts = createServerFn({ method: "GET" }).handler(
     try {
       const res = await fetch(MEDIUM_FEED_URL, {
         headers: {
-          "User-Agent": "Mozilla/5.0 (Lovable Portfolio Bot)",
+          "User-Agent": "Mozilla/5.0 (Portfolio Site)",
           Accept: "application/rss+xml, application/xml, text/xml",
         },
       });

@@ -18,7 +18,7 @@ const GITHUB_USER = "funnyBonesWare";
 const GITHUB_API = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated&type=owner`;
 
 // Repos to hide (forks, archived experiments, etc.)
-const HIDE = new Set<string>([]);
+const HIDE = new Set<string>(["Portfolio"]); // this site
 
 function prettify(name: string): string {
   return name
@@ -45,7 +45,7 @@ type RawRepo = {
 
 const GH_HEADERS: HeadersInit = {
   Accept: "application/vnd.github+json",
-  "User-Agent": "Lovable Portfolio Bot",
+  "User-Agent": "Portfolio Site",
   "X-GitHub-Api-Version": "2022-11-28",
 };
 
@@ -136,11 +136,10 @@ export const getGithubRepos = createServerFn({ method: "GET" }).handler(
         pushedAt: r.pushed_at,
         homepage: r.homepage,
         topics: r.topics ?? [],
-        demoUrl: i < TOP ? demoUrls[i] ?? null : null,
+        demoUrl: i < TOP ? (demoUrls[i] ?? null) : null,
       }));
     } catch {
       return [];
     }
   },
 );
-

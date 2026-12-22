@@ -18,3 +18,5 @@ export function openTopLevel(url: string) {
     }
   };
 }
+
+export const SITE_URL = "https://sahilsiddiqui.xyz";

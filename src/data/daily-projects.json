@@ -1,5 +1,16 @@
 [
   {
+    "slug": "spring-lab",
+    "type": "app",
+    "title": "Spring Lab",
+    "summary": "Throw a card, sheet or toggle on a drawn spring, tune how it feels, then copy the motion as CSS or JavaScript.",
+    "demo": "https://spring-lab.sahilsiddiqui.xyz",
+    "repo": "https://github.com/funnyBonesWare/spring-lab",
+    "date": "2026-12-23",
+    "tags": ["React", "TypeScript", "Animation"],
+    "featured": true
+  },
+  {
     "slug": "render-detective",
     "type": "app",
     "title": "Render Detective",

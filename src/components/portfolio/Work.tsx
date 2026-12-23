@@ -1,4 +1,5 @@
 import { EDUCATION, ELOCITY, FIGURES, WIPRO } from "@/data/resume";
+import { CountUp } from "./CountUp";
 import { Section } from "./Section";
 
 // Turns **text** into an emphasised number or fact.
@@ -44,13 +45,13 @@ const ROW = "grid gap-8 border-t border-border pt-8 lg:grid-cols-[18rem_1fr] lg:
 
 export function Work() {
   return (
-    <Section id="work" title="Work">
+    <Section id="work" title="Work" object="plug">
       <dl className="mb-14 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
         {FIGURES.map((figure) => (
           <div key={figure.label} className="flex flex-col-reverse justify-end">
             <dt className="mt-1 text-base text-muted-foreground">{figure.label}</dt>
             <dd className="text-5xl font-extrabold tracking-[-0.04em] text-primary sm:text-6xl">
-              {figure.value}
+              <CountUp value={figure.value} />
             </dd>
           </div>
         ))}

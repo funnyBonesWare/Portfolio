@@ -1,6 +1,7 @@
 import { AVAILABILITY } from "@/data/resume";
 import { RESUME_URL } from "@/lib/assets";
 import { EMAIL, LINKEDIN_URL } from "@/lib/portfolio-constants";
+import { ObjectPile } from "./ObjectPile";
 import { Section } from "./Section";
 import { primaryButton, secondaryButton } from "./ui";
 
@@ -22,6 +23,7 @@ export function Contact() {
           LinkedIn
         </a>
       </div>
+      <ObjectPile />
     </Section>
   );
 }

@@ -2,14 +2,16 @@ import { Fragment } from "react";
 import { AVAILABILITY, HEADLINE, INTRO } from "@/data/resume";
 import { PORTRAIT_URL } from "@/lib/assets";
 import { EMAIL } from "@/lib/portfolio-constants";
+import { FloatingObjects } from "./FloatingObjects";
 import { primaryButton, secondaryButton } from "./ui";
 
 export function Cover() {
   return (
     <section
       aria-labelledby="cover-title"
-      className="grid items-end gap-6 lg:grid-cols-[1fr_15rem] lg:gap-16"
+      className="relative grid items-end gap-6 lg:grid-cols-[1fr_15rem] lg:gap-16"
     >
+      <FloatingObjects />
       <div className="min-w-0">
         <h1
           id="cover-title"

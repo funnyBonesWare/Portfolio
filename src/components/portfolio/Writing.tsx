@@ -14,6 +14,7 @@ export function Writing({ posts: initialData }: { posts: MediumPost[] }) {
     <Section
       id="writing"
       title="Writing"
+      object="bubble"
       aside={
         <a href={MEDIUM_URL} target="_blank" rel="noopener" className={textLink}>
           All posts on Medium

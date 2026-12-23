@@ -66,6 +66,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-8 text-sm text-muted-foreground sm:px-8">
           <p>© {new Date().getFullYear()} Sahil Siddiqui, Bengaluru, India</p>
           <ul className="flex gap-6">
+            <li>
+              <Link to="/about" className="hover:text-primary">
+                About
+              </Link>
+            </li>
             {footerLinks.map((link) => (
               <li key={link.href}>
                 <a

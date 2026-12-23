@@ -10,6 +10,7 @@ const newest = dailyProjects[0]?.date;
 // New projects appear here on their own, dated, so search engines can see what changed.
 const entries: Entry[] = [
   { path: "/", lastmod: newest },
+  { path: "/about", lastmod: "2026-12-23" },
   { path: "/projects", lastmod: newest },
   ...dailyProjects.map((p) => ({
     path: projectPath(p.slug),

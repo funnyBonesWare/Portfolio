@@ -11,11 +11,11 @@ export const SEARCH_DESCRIPTION =
   "Senior frontend developer in Bengaluru with 7+ years in React and TypeScript. Real-time data UIs, frontend system design and AI agent interfaces.";
 
 export const SUMMARY =
-  "Senior frontend developer with 7+ years in React and TypeScript. Real-time data UIs, frontend system design and AI agent interfaces. Leads the frontend of an EV charging platform used by 20+ charge point operators. Bengaluru, India.";
+  "Senior frontend developer with 7+ years in React and TypeScript. Real-time data UIs, frontend system design and AI agent interfaces. Leads the frontend of the EV charging platform at Elocity Technologies, used by 20+ charge point operators. Bengaluru, India.";
 
 // Follows "I'm Sahil Siddiqui, " on the cover.
 export const INTRO =
-  "a senior frontend developer with 7+ years in React and TypeScript. I specialize in real-time data UIs, frontend system design and AI agent interfaces, and I lead the frontend of an EV charging platform used by 20+ charge point operators.";
+  "a senior frontend developer with 7+ years in React and TypeScript. I specialize in real-time data UIs, frontend system design and AI agent interfaces, and at Elocity Technologies I lead the frontend of an EV charging platform used by 20+ charge point operators.";
 
 export const AVAILABILITY = "Open to senior and staff roles, remote. 2 months' notice.";
 

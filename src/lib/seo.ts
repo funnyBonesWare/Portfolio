@@ -60,6 +60,8 @@ export const personSchema = {
   name: SITE_NAME,
   jobTitle: "Senior Frontend Developer",
   description: SUMMARY,
+  // Several people share this name, so say which one this is.
+  disambiguatingDescription: `Senior frontend developer at ${ELOCITY.company}, Bengaluru, India`,
   url: absolute("/"),
   image: absolute(PORTRAIT_URL),
   email: `mailto:${EMAIL}`,
@@ -86,6 +88,13 @@ export const websiteSchema = {
 export const profilePageSchema = {
   "@type": "ProfilePage",
   url: absolute("/"),
+  isPartOf: { "@id": WEBSITE_ID },
+  mainEntity: { "@id": PERSON_ID },
+};
+
+export const aboutPageSchema = {
+  "@type": "AboutPage",
+  url: absolute("/about"),
   isPartOf: { "@id": WEBSITE_ID },
   mainEntity: { "@id": PERSON_ID },
 };
@@ -170,6 +179,7 @@ ${EDUCATION}
 ## Pages
 
 - [Home](${absolute("/")})
+- [About Sahil Siddiqui](${absolute("/about")})
 - [All projects](${absolute("/projects")})
 - [Senior frontend interview guide](${absolute("/blog/senior-frontend-interview-guide")})
 - [Articles on Medium](${MEDIUM_URL})

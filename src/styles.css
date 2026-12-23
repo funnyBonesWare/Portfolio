@@ -79,6 +79,158 @@
   }
 }
 
+/* Motion. One spring for everything, exported from Spring Lab: stiffness 260, damping 16, mass 1. */
+:root {
+  --spring: linear(
+    0,
+    0.008 1.02%,
+    0.0304 2.03%,
+    0.0653 3.05%,
+    0.0868 3.55%,
+    0.1366 4.57%,
+    0.1938 5.58%,
+    0.2898 7.11%,
+    0.6035 11.68%,
+    0.7348 13.71%,
+    0.7954 14.72%,
+    0.852 15.74%,
+    0.904 16.75%,
+    0.9513 17.77%,
+    1.013 19.29%,
+    1.0479 20.3%,
+    1.0778 21.32%,
+    1.103 22.34%,
+    1.1235 23.35%,
+    1.1396 24.37%,
+    1.1516 25.38%,
+    1.1626 26.9%,
+    1.1661 28.43%,
+    1.1634 29.95%,
+    1.1556 31.47%,
+    1.1293 34.52%,
+    1.0498 41.62%,
+    1.0164 45.18%,
+    0.9897 49.24%,
+    0.9758 53.3%,
+    0.9725 56.35%,
+    0.9741 59.9%,
+    0.9965 73.1%,
+    1.0034 80.2%,
+    1.0043 88.32%,
+    1
+  );
+  --spring-time: 788ms;
+}
+
+.spring-shot {
+  transition: transform var(--spring-time) var(--spring);
+}
+.spring-press {
+  transition:
+    transform var(--spring-time) var(--spring),
+    background-color 150ms,
+    color 150ms;
+}
+.spring-press:active {
+  transform: scale(0.94);
+  transition-duration: 80ms, 150ms, 150ms;
+}
+.nav-link {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 2px no-repeat;
+  transition: background-size 250ms ease-out;
+}
+.nav-link:focus-visible {
+  background-size: 100% 2px;
+}
+@media (hover: hover) {
+  .nav-link:hover {
+    background-size: 100% 2px;
+  }
+  .spring-press:hover {
+    transform: translateY(-2px);
+  }
+  .spring-press:active {
+    transform: scale(0.94);
+  }
+  .group:hover .spring-shot {
+    transform: translateY(-4%) rotate(-1.5deg) scale(1.03);
+  }
+}
+
+/* Page load: headline words rise into place, then the rest settles. */
+.rise-line {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-block: 0.12em 0.2em;
+  margin-block: -0.12em -0.2em;
+}
+.rise {
+  display: inline-block;
+  animation: rise var(--spring-time) var(--spring) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(125%) rotate(4deg);
+  }
+}
+.arrive {
+  animation: arrive 600ms 250ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Scroll: only where the browser can tie motion to scrolling. Elsewhere it is simply there. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 22%;
+  }
+  .project-shot {
+    animation: grow linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+@keyframes reveal {
+  from {
+    transform: translateY(60px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(-10% -5% -25% -5%);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scale(0.9);
+  }
+}
+
+/* Page changes: the screenshot travels, the header stays put, the rest cross-fades. */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.2, 1);
+}
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 :focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;

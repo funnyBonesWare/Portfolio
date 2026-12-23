@@ -14,7 +14,7 @@ export function Projects() {
       id="projects"
       title="Projects"
       aside={
-        <Link to="/projects" className={textLink}>
+        <Link to="/projects" viewTransition className={textLink}>
           All projects
         </Link>
       }

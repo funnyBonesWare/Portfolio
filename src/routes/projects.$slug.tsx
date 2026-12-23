@@ -53,6 +53,7 @@ function ProjectPage() {
         <nav aria-label="Breadcrumb">
           <Link
             to="/projects"
+            viewTransition
             className="inline-flex min-h-11 items-center text-base font-medium text-primary hover:underline"
           >
             All projects

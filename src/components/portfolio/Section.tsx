@@ -20,7 +20,7 @@ export function Section({
       <header className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-12">
         <h2
           id={`${id}-title`}
-          className="text-4xl font-extrabold leading-none tracking-[-0.035em] sm:text-6xl"
+          className="reveal text-4xl font-extrabold leading-none tracking-[-0.035em] sm:text-6xl"
         >
           {title}
         </h2>

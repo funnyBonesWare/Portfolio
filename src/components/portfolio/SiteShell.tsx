@@ -28,10 +28,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </a>
 
       {/* Sticky only from tablet width up, so it doesn't cover a phone screen. */}
-      <header className="bg-background md:sticky md:top-0 md:z-50 md:border-b md:border-border">
+      <header className="site-header bg-background md:sticky md:top-0 md:z-50 md:border-b md:border-border">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 px-5 py-3 sm:px-8">
           <Link
             to="/"
+            viewTransition
             className="flex min-h-11 items-center text-lg font-extrabold tracking-[-0.02em]"
           >
             Sahil Siddiqui
@@ -47,10 +48,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <ul className="-mx-1 flex justify-between text-[15px] font-medium sm:justify-start sm:gap-5 md:gap-7">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center px-1 transition-colors hover:text-primary"
-                  >
+                  <a href={item.href} className="nav-link inline-flex min-h-11 items-center px-1">
                     {item.label}
                   </a>
                 </li>

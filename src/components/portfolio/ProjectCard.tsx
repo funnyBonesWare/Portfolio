@@ -6,8 +6,9 @@ import { textLink } from "./ui";
 export function ProjectShot({ project, eager }: { project: DailyProject; eager?: boolean }) {
   return (
     <div
-      className="overflow-hidden rounded-2xl p-[6%] pb-0"
-      style={{ backgroundColor: project.color }}
+      className="project-shot overflow-hidden rounded-2xl p-[6%] pb-0"
+      // The same name on the card and the project page lets one grow into the other.
+      style={{ backgroundColor: project.color, viewTransitionName: `shot-${project.slug}` }}
     >
       <img
         src={projectImage(project.slug)}
@@ -15,7 +16,7 @@ export function ProjectShot({ project, eager }: { project: DailyProject; eager?:
         width={1200}
         height={750}
         loading={eager ? "eager" : "lazy"}
-        className="aspect-[16/10] w-full translate-y-px rounded-t-lg border border-b-0 border-foreground/80 object-cover object-top transition-transform duration-300 group-hover:-translate-y-1.5"
+        className="aspect-[16/10] w-full translate-y-px rounded-t-lg border border-b-0 border-foreground/80 object-cover object-top spring-shot"
       />
     </div>
   );
@@ -41,6 +42,7 @@ export function ProjectCard({
           <Link
             to="/projects/$slug"
             params={{ slug: project.slug }}
+            viewTransition
             className="after:absolute after:inset-0 after:rounded-2xl group-hover:text-primary"
           >
             {project.title}

@@ -1,56 +1,51 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { dailyProjects, projectImage, projectPath } from "@/data/daily-projects";
+import { absolute } from "@/lib/seo";
 
-const BASE_URL = "https://sahilsiddiqui.xyz";
+type Entry = { path: string; lastmod?: string; image?: string };
 
-interface SitemapEntry {
-  path: string;
-  lastmod?: string;
-  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
-  priority?: string;
-}
+const newest = dailyProjects[0]?.date;
+
+// New projects appear here on their own, dated, so search engines can see what changed.
+const entries: Entry[] = [
+  { path: "/", lastmod: newest },
+  { path: "/projects", lastmod: newest },
+  ...dailyProjects.map((p) => ({
+    path: projectPath(p.slug),
+    lastmod: p.date,
+    image: projectImage(p.slug),
+  })),
+  { path: "/blog/senior-frontend-interview-guide", lastmod: "2026-06-24" },
+];
+
+const toXml = ({ path, lastmod, image }: Entry) =>
+  [
+    "  <url>",
+    `    <loc>${absolute(path)}</loc>`,
+    lastmod && `    <lastmod>${lastmod}</lastmod>`,
+    image && `    <image:image><image:loc>${absolute(image)}</image:loc></image:image>`,
+    "  </url>",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
-        const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-
+      GET: async () =>
+        new Response(
+          `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${entries.map(toXml).join("\n")}
+</urlset>`,
           {
-            path: "/blog/senior-frontend-interview-guide",
-            changefreq: "monthly",
-            priority: "0.8",
+            headers: {
+              "Content-Type": "application/xml",
+              "Cache-Control": "public, max-age=3600",
+            },
           },
-        ];
-
-        const urls = entries.map((e) =>
-          [
-            `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
-            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
-            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-            e.priority ? `    <priority>${e.priority}</priority>` : null,
-            `  </url>`,
-          ]
-            .filter(Boolean)
-            .join("\n"),
-        );
-
-        const xml = [
-          `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-          ...urls,
-          `</urlset>`,
-        ].join("\n");
-
-        return new Response(xml, {
-          headers: {
-            "Content-Type": "application/xml",
-            "Cache-Control": "public, max-age=3600",
-          },
-        });
-      },
+        ),
     },
   },
 });

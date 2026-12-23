@@ -4,10 +4,19 @@
     "type": "app",
     "title": "Spring Lab",
     "summary": "Throw a card, sheet or toggle on a drawn spring, tune how it feels, then copy the motion as CSS or JavaScript.",
+    "description": "Spring Lab is a free browser tool for tuning spring animations by feel. You grab a real interface piece, pull it, let go and adjust stiffness, damping and mass until the motion is right. The movement and curve use the exact solution of the spring equation, and the copied CSS is sampled from it.",
+    "highlights": [
+      "Exports a CSS transition with a linear() easing, or a small JavaScript function with no dependencies.",
+      "Release speed carries into the spring, and a piece can be caught mid-flight without a jump.",
+      "Settings live in the URL, so a link restores the same spring.",
+      "Works with a keyboard and respects reduced motion."
+    ],
     "demo": "https://spring-lab.sahilsiddiqui.xyz",
     "repo": "https://github.com/funnyBonesWare/spring-lab",
     "date": "2026-12-23",
     "tags": ["React", "TypeScript", "Animation"],
+    "color": "#1F3DFF",
+    "imageAlt": "Spring Lab: a blue card hanging from a coil spring on a pink bench, beside stiffness, damping and mass sliders",
     "featured": true
   },
   {
@@ -15,10 +24,19 @@
     "type": "app",
     "title": "Render Detective",
     "summary": "A browser puzzle where you guess which React components re-render, then real React gives the verdict.",
+    "description": "Render Detective is a free puzzle game about React re-renders. Each of its eight cases shows a component tree, its code and one state change. You mark the components you think will render again, run the case, and see what React really did and why.",
+    "highlights": [
+      "Verdicts come from real React components with render counters, not a stored answer key.",
+      "Covers memo, inline objects, useCallback, children, context and state placement.",
+      "The whole game can be played with a keyboard.",
+      "Progress is saved in the browser, with no account."
+    ],
     "demo": "https://render-detective.sahilsiddiqui.xyz",
     "repo": "https://github.com/funnyBonesWare/render-detective",
     "date": "2026-12-22",
     "tags": ["React", "TypeScript", "Game"],
+    "color": "#FFC400",
+    "imageAlt": "Render Detective: a React component tree beside its source code, ready for the player to mark suspects",
     "featured": true
   }
 ]

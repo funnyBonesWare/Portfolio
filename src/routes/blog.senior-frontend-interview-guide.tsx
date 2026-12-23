@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SOCIAL_IMAGE } from "@/lib/assets";
 import { SITE_URL } from "@/lib/portfolio-constants";
 
 const TITLE = "Senior Frontend Interview Guide: How to Answer Like an Architect";
 const DESCRIPTION =
-  "A senior frontend interview guide covering state management patterns, performance optimization, and architectural trade-offs — how to answer front end interview questions like an architect, not a junior.";
+  "A senior frontend interview guide covering state management patterns, performance optimization, and architectural trade-offs, and how to answer front end interview questions like an architect, not a junior.";
 const PATH = `${SITE_URL}/blog/senior-frontend-interview-guide`;
 const PUBLISHED = "2026-06-24";
 
@@ -18,7 +19,11 @@ export const Route = createFileRoute("/blog/senior-frontend-interview-guide")({
       { property: "og:url", content: PATH },
       { property: "article:author", content: "Sahil Siddiqui" },
       { property: "article:published_time", content: PUBLISHED },
+      { property: "og:image", content: `${SITE_URL}${SOCIAL_IMAGE}` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+      { name: "twitter:image", content: `${SITE_URL}${SOCIAL_IMAGE}` },
     ],
     links: [{ rel: "canonical", href: PATH }],
     scripts: [
@@ -33,8 +38,10 @@ export const Route = createFileRoute("/blog/senior-frontend-interview-guide")({
           author: {
             "@type": "Person",
             name: "Sahil Siddiqui",
-            url: "https://github.com/funnyBonesWare",
+            "@id": `${SITE_URL}/#person`,
+            url: SITE_URL,
           },
+          image: `${SITE_URL}${SOCIAL_IMAGE}`,
           mainEntityOfPage: PATH,
           keywords: [
             "front end interview questions",
@@ -76,7 +83,7 @@ function UL({ children }: { children: React.ReactNode }) {
 function LI({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-mint" />
+      <span className="mt-2 inline-block size-1 shrink-0 rounded-full bg-primary" />
       <span>{children}</span>
     </li>
   );
@@ -85,13 +92,13 @@ function LI({ children }: { children: React.ReactNode }) {
 function ArticlePage() {
   return (
     <article className="mx-auto max-w-2xl">
-      <Link to="/" className="text-xs text-muted-foreground transition-colors hover:text-mint">
+      <Link to="/" className="text-xs text-muted-foreground transition-colors hover:text-primary">
         ← Back home
       </Link>
 
       <header className="mt-6">
-        <div className="text-xs text-mint">Guide, updated June 2026</div>
-        <h1 className="mt-3 text-balance text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
+        <div className="text-xs text-primary">Guide, updated June 2026</div>
+        <h1 className="mt-3 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
           {TITLE}
         </h1>
         <p className="mt-5 text-pretty text-base text-muted-foreground sm:text-lg">
@@ -109,32 +116,32 @@ function ArticlePage() {
         <div className="text-xs text-muted-foreground">On this page</div>
         <ol className="mt-3 space-y-2 text-sm">
           <li>
-            <a href="#mindset" className="hover:text-mint">
+            <a href="#mindset" className="hover:text-primary">
               1 · The senior mindset shift
             </a>
           </li>
           <li>
-            <a href="#state" className="hover:text-mint">
+            <a href="#state" className="hover:text-primary">
               2 · State management patterns
             </a>
           </li>
           <li>
-            <a href="#perf" className="hover:text-mint">
+            <a href="#perf" className="hover:text-primary">
               3 · Performance optimization
             </a>
           </li>
           <li>
-            <a href="#architecture" className="hover:text-mint">
+            <a href="#architecture" className="hover:text-primary">
               4 · Architectural trade-offs
             </a>
           </li>
           <li>
-            <a href="#system-design" className="hover:text-mint">
+            <a href="#system-design" className="hover:text-primary">
               5 · System design questions
             </a>
           </li>
           <li>
-            <a href="#anti" className="hover:text-mint">
+            <a href="#anti" className="hover:text-primary">
               6 · Answers that get you rejected
             </a>
           </li>
@@ -306,7 +313,7 @@ function ArticlePage() {
         </LI>
       </UL>
 
-      <section className="mt-16 rounded-2xl border border-mint/30 bg-mint/5 p-6 sm:p-8">
+      <section className="mt-16 rounded-2xl border border-primary/30 bg-primary/5 p-6 sm:p-8">
         <h2 className="text-2xl font-medium tracking-tight">
           Interviewing senior frontend candidates yourself?
         </h2>
@@ -317,14 +324,14 @@ function ArticlePage() {
           <Link
             to="/"
             hash="contact"
-            className="inline-flex items-center gap-2 rounded-lg bg-mint px-4 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-transform hover:scale-[1.02]"
           >
             Get in touch →
           </Link>
           <Link
             to="/"
             hash="work"
-            className="inline-flex items-center gap-2 rounded-lg border border-mint/40 px-4 py-2.5 text-sm font-medium text-mint hover:bg-mint hover:text-primary-foreground"
+            className="inline-flex items-center gap-2 rounded-lg border border-primary/40 px-4 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground"
           >
             See my work
           </Link>

@@ -4,6 +4,12 @@ export const HEADLINE = "Frontend for real-time data and AI agents.";
 
 export const PAGE_TITLE = "Sahil Siddiqui | Senior Frontend Developer";
 
+export const SKILL_NAMES = () => SKILLS.flatMap((group) => group.items);
+
+/** Shown in search results, which cut off after about 155 characters. */
+export const SEARCH_DESCRIPTION =
+  "Senior frontend developer in Bengaluru with 7+ years in React and TypeScript. Real-time data UIs, frontend system design and AI agent interfaces.";
+
 export const SUMMARY =
   "Senior frontend developer with 7+ years in React and TypeScript. Real-time data UIs, frontend system design and AI agent interfaces. Leads the frontend of an EV charging platform used by 20+ charge point operators. Bengaluru, India.";
 

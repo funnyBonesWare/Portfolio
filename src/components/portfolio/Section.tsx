@@ -3,28 +3,28 @@ import type { ReactNode } from "react";
 export function Section({
   id,
   title,
-  description,
+  aside,
   children,
 }: {
   id: string;
   title: string;
-  description?: ReactNode;
+  aside?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mt-24 md:scroll-mt-24">
-      <header className="mb-10 border-b border-white/10 pb-6">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="mt-24 sm:mt-36 [&#projects]:mt-16 sm:[&#projects]:mt-20"
+    >
+      <header className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 sm:mb-12">
         <h2
           id={`${id}-title`}
-          className="text-4xl font-light leading-tight tracking-tight sm:text-5xl"
+          className="text-4xl font-extrabold leading-none tracking-[-0.035em] sm:text-6xl"
         >
           {title}
         </h2>
-        {description && (
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            {description}
-          </p>
-        )}
+        {aside && <div className="text-base text-muted-foreground">{aside}</div>}
       </header>
       {children}
     </section>

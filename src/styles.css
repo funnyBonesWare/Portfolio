@@ -30,56 +30,48 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-mint: var(--mint);
-  --color-mint-glow: var(--mint-glow);
-  --color-forest: var(--forest);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --font-sans: "Lexend Deca", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 0.875rem;
 
-  /* Neon Mint on Charcoal */
-  --background: oklch(0.18 0.025 240);          /* #0d1b2a charcoal navy */
-  --foreground: oklch(0.96 0.01 160);
-  --surface: oklch(0.22 0.028 240);
-  --surface-2: oklch(0.26 0.03 235);
-  --forest: oklch(0.32 0.06 160);               /* #1b4332 */
-  --mint: oklch(0.82 0.18 165);                 /* #2dd4a8 */
-  --mint-glow: oklch(0.92 0.18 160);            /* #73ffb8 */
+  /* White gallery, one cobalt accent. Project screenshots bring the colour. */
+  --background: #ffffff;
+  --foreground: #0e0f12;
+  --surface: #f4f5f7;
+  --muted-foreground: #565b66;
+  --primary: #1f3dff;
+  --primary-foreground: #ffffff;
+  --border: #e2e4e9;
 
-  --card: var(--surface);
+  --card: var(--background);
   --card-foreground: var(--foreground);
-  --popover: var(--surface);
+  --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --primary: var(--mint);
-  --primary-foreground: oklch(0.15 0.02 240);
-  --secondary: var(--surface-2);
+  --secondary: var(--surface);
   --secondary-foreground: var(--foreground);
-  --muted: var(--surface-2);
-  --muted-foreground: oklch(0.7 0.02 200);
-  --accent: var(--mint-glow);
-  --accent-foreground: oklch(0.15 0.02 240);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 0.08);
-  --input: oklch(1 0 0 / 0.12);
-  --ring: var(--mint);
-}
-
-.dark {
-  --background: oklch(0.18 0.025 240);
-  --foreground: oklch(0.96 0.01 160);
+  --muted: var(--surface);
+  --accent: var(--surface);
+  --accent-foreground: var(--foreground);
+  --destructive: #c8102e;
+  --destructive-foreground: #ffffff;
+  --input: var(--border);
+  --ring: var(--primary);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
-  html, body {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+  html,
+  body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -87,15 +79,8 @@
   }
 }
 
-@utility grid-bg {
-  background-image:
-    linear-gradient(to right, oklch(1 0 0 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 3px solid var(--primary);
   outline-offset: 3px;
 }
 

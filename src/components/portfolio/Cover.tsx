@@ -1,50 +1,42 @@
-import { AVAILABILITY, FIGURES, HEADLINE, INTRO } from "@/data/resume";
-import { PORTRAIT_URL, RESUME_URL } from "@/lib/assets";
+import { AVAILABILITY, HEADLINE, INTRO } from "@/data/resume";
+import { PORTRAIT_URL } from "@/lib/assets";
 import { EMAIL } from "@/lib/portfolio-constants";
 import { primaryButton, secondaryButton } from "./ui";
 
 export function Cover() {
   return (
-    <section aria-labelledby="cover-title">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-        <div className="min-w-0">
-          <p className="text-sm text-mint">{AVAILABILITY}</p>
-          <h1
-            id="cover-title"
-            className="mt-5 text-balance text-4xl font-light leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
-          >
-            {HEADLINE}
-          </h1>
-          <p className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I'm <span className="text-foreground">Sahil Siddiqui</span>, {INTRO}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={RESUME_URL} download="Sahil_Siddiqui_Resume.pdf" className={primaryButton}>
-              Download resume
-            </a>
-            <a href={`mailto:${EMAIL}`} className={secondaryButton}>
-              Email me
-            </a>
-          </div>
+    <section
+      aria-labelledby="cover-title"
+      className="grid items-end gap-6 lg:grid-cols-[1fr_15rem] lg:gap-16"
+    >
+      <div className="min-w-0">
+        <h1
+          id="cover-title"
+          className="max-w-4xl text-balance text-[clamp(2.6rem,5.4vw,4.75rem)] font-extrabold leading-[0.95] tracking-[-0.045em]"
+        >
+          {HEADLINE}
+        </h1>
+        <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          I'm <strong className="font-semibold text-foreground">Sahil Siddiqui</strong>, {INTRO}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <a href="#projects" className={primaryButton}>
+            See projects
+          </a>
+          <a href={`mailto:${EMAIL}`} className={secondaryButton}>
+            Email me
+          </a>
         </div>
-        <img
-          src={PORTRAIT_URL}
-          alt="Portrait of Sahil Siddiqui"
-          width={320}
-          height={400}
-          loading="eager"
-          className="aspect-[4/5] w-full max-w-sm justify-self-center border border-white/10 bg-surface object-cover object-top"
-        />
+        <p className="mt-5 text-base text-muted-foreground">{AVAILABILITY}</p>
       </div>
-
-      <dl className="mt-14 grid grid-cols-2 gap-6 border-y border-white/10 py-8 md:grid-cols-4">
-        {FIGURES.map((figure) => (
-          <div key={figure.label} className="flex flex-col-reverse justify-end">
-            <dt className="mt-2 text-sm text-muted-foreground">{figure.label}</dt>
-            <dd className="text-4xl font-light text-mint sm:text-5xl">{figure.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <img
+        src={PORTRAIT_URL}
+        alt="Sahil Siddiqui, senior frontend developer"
+        width={720}
+        height={960}
+        fetchPriority="high"
+        className="aspect-square w-24 rounded-2xl bg-surface object-cover object-top max-lg:order-first lg:aspect-[4/5] lg:w-full"
+      />
     </section>
   );
 }

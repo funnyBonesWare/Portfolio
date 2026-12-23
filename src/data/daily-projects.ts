@@ -1,26 +1,53 @@
 import data from "./daily-projects.json";
 
-/** Decides which section of the home page a project appears in. */
+/** Decides how a project is labelled and grouped. */
 export type ProjectType = "app" | "ai" | "plugin";
 
 export type DailyProject = {
   slug: string;
   type: ProjectType;
   title: string;
+  /** One sentence, used on cards and as the search description. */
   summary: string;
+  /** Two to four plain sentences that say what it is; shown on the project page. */
+  description: string;
+  highlights: string[];
   demo: string;
   repo: string;
   date: string;
   tags: string[];
+  /** Flat colour behind the screenshot. */
+  color: string;
+  imageAlt: string;
   featured: boolean;
 };
 
-export const dailyProjects = data as DailyProject[];
+export const TYPE_LABEL: Record<ProjectType, string> = {
+  app: "Web app",
+  ai: "AI project",
+  plugin: "Plugin",
+};
 
 /** Newest first. */
-export function projectsOfType(type: ProjectType): DailyProject[] {
-  return dailyProjects.filter((p) => p.type === type).sort((a, b) => b.date.localeCompare(a.date));
-}
+export const dailyProjects = [...(data as DailyProject[])].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
 
-/** The Plugins section and its menu link stay hidden until there is a plugin to show. */
-export const hasPlugins = dailyProjects.some((p) => p.type === "plugin");
+export const featuredProjects = dailyProjects.filter((p) => p.featured).slice(0, 3);
+export const otherProjects = dailyProjects.filter((p) => !featuredProjects.includes(p));
+
+export const projectPath = (slug: string) => `/projects/${slug}`;
+
+/** Every project needs a 1200 by 750 screenshot here, named after its slug. */
+export const projectImage = (slug: string) => `/images/projects/${slug}.jpg`;
+
+export function formatDay(date: string) {
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC", // same date on the server and in every visitor's browser
+  });
+}

@@ -1,7 +1,8 @@
 export const primaryButton =
-  "inline-flex min-h-11 items-center justify-center bg-mint px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-mint-glow";
+  "inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-foreground";
 
 export const secondaryButton =
-  "inline-flex min-h-11 items-center justify-center border border-mint/50 px-5 py-3 text-sm font-medium text-mint transition-colors hover:bg-mint hover:text-primary-foreground";
+  "inline-flex min-h-12 items-center justify-center rounded-full border border-foreground px-6 text-base font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background";
 
-export const textLink = "text-mint underline underline-offset-4 hover:text-mint-glow";
+export const textLink =
+  "font-medium text-primary underline decoration-1 underline-offset-4 hover:decoration-2";

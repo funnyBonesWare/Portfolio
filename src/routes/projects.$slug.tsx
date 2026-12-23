@@ -21,7 +21,7 @@ export const Route = createFileRoute("/projects/$slug")({
     const path = projectPath(project.slug);
     return {
       ...pageHead({
-        title: `${project.title}: ${project.tags.join(", ")} project | Sahil Siddiqui`,
+        title: `${project.title}: ${TYPE_LABEL[project.type]} by Sahil Siddiqui`,
         description: project.summary,
         path,
         image: projectImage(project.slug),

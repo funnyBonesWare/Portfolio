@@ -2,7 +2,7 @@
 
 export const HEADLINE = "Frontend for real-time data and AI agents.";
 
-export const PAGE_TITLE = "Sahil Siddiqui | Senior Frontend Developer";
+export const PAGE_TITLE = "Sahil Siddiqui | Senior Frontend Developer in Bengaluru";
 
 export const SKILL_NAMES = () => SKILLS.flatMap((group) => group.items);
 

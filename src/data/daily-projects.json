@@ -1,5 +1,25 @@
 [
   {
+    "slug": "no-mouse",
+    "type": "app",
+    "title": "No Mouse",
+    "summary": "A keyboard-only escape game where you play the focus ring and every room is locked by a real accessibility bug.",
+    "description": "No Mouse is a free browser game about keyboard accessibility, made for web developers and testers. You play the focus ring and escape six hotel rooms, each locked by one real bug such as a keyboard trap or a missing skip link. Then you replay the room with the bug fixed and compare the key counts.",
+    "highlights": [
+      "Six rooms, each a simplified model of one real bug, matched to its WCAG criterion.",
+      "The fewest possible keys come from a search over the game's rules, not a typed-in number.",
+      "Tests check that no room has a dead end.",
+      "Q always leaves the game, so it never becomes the trap it teaches."
+    ],
+    "demo": "https://no-mouse.sahilsiddiqui.xyz",
+    "repo": "https://github.com/funnyBonesWare/no-mouse",
+    "date": "2026-12-24",
+    "tags": ["React", "TypeScript", "Accessibility", "Game"],
+    "color": "#D92D00",
+    "imageAlt": "No Mouse: a hotel lobby with rows of framed portraits around a door, and a red focus ring on one portrait",
+    "featured": true
+  },
+  {
     "slug": "spring-lab",
     "type": "app",
     "title": "Spring Lab",

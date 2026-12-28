@@ -1,5 +1,30 @@
 [
   {
+    "slug": "why-no-click",
+    "type": "app",
+    "title": "Why No Click",
+    "summary": "Finds what blocks a click on a button that does nothing, in the page you already have open. Free, MIT-licensed, no install.",
+    "description": "Why No Click is a free, MIT-licensed tool for web developers whose button looks right but does not respond. Start it from a bookmark, pick the button, and it names what is in the way, such as an invisible overlay, a z-index trap or a disabled attribute. It runs in the page already open, with no install and no network requests.",
+    "highlights": [
+      "Runs in the current tab, so your login, open menu and scroll position stay as they are.",
+      "Asks the browser where a click would land at 25 points on the button, including inside open shadow roots, instead of guessing from the CSS.",
+      "Explains stacking contexts in plain words, for example why z-index 9999 still loses to 2.",
+      "No dependencies: the whole tool fits inside one bookmark."
+    ],
+    "demo": "https://why-no-click.sahilsiddiqui.xyz",
+    "repo": "https://github.com/funnyBonesWare/why-no-click",
+    "date": "2026-12-28",
+    "tags": [
+      "CSS",
+      "Debugging",
+      "Bookmarklet",
+      "TypeScript"
+    ],
+    "color": "#FF8FA3",
+    "imageAlt": "Why No Click explaining a cookie notice: the Accept button has z-index 9999 but is trapped under a promo banner marked with red stripes.",
+    "featured": false
+  },
+  {
     "slug": "no-mouse",
     "type": "app",
     "title": "No Mouse",
@@ -14,7 +39,12 @@
     "demo": "https://no-mouse.sahilsiddiqui.xyz",
     "repo": "https://github.com/funnyBonesWare/no-mouse",
     "date": "2026-12-24",
-    "tags": ["React", "TypeScript", "Accessibility", "Game"],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Accessibility",
+      "Game"
+    ],
     "color": "#D92D00",
     "imageAlt": "No Mouse: a hotel lobby with rows of framed portraits around a door, and a red focus ring on one portrait",
     "featured": true
@@ -34,7 +64,11 @@
     "demo": "https://spring-lab.sahilsiddiqui.xyz",
     "repo": "https://github.com/funnyBonesWare/spring-lab",
     "date": "2026-12-23",
-    "tags": ["React", "TypeScript", "Animation"],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Animation"
+    ],
     "color": "#1F3DFF",
     "imageAlt": "Spring Lab: a blue card hanging from a coil spring on a pink bench, beside stiffness, damping and mass sliders",
     "featured": true
@@ -54,7 +88,11 @@
     "demo": "https://render-detective.sahilsiddiqui.xyz",
     "repo": "https://github.com/funnyBonesWare/render-detective",
     "date": "2026-12-22",
-    "tags": ["React", "TypeScript", "Game"],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Game"
+    ],
     "color": "#FFC400",
     "imageAlt": "Render Detective: a React component tree beside its source code, ready for the player to mark suspects",
     "featured": true

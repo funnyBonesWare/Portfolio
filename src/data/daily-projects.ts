@@ -7,6 +7,8 @@ export type DailyProject = {
   slug: string;
   type: ProjectType;
   title: string;
+  /** What people search for, used in the page title instead of the type. */
+  searchLabel?: string;
   /** One sentence, used on cards and as the search description. */
   summary: string;
   /** Two to four plain sentences that say what it is; shown on the project page. */

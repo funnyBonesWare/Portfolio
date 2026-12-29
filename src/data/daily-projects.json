@@ -53,6 +53,7 @@
     "slug": "spring-lab",
     "type": "app",
     "title": "Spring Lab",
+    "searchLabel": "CSS spring animation generator",
     "summary": "Throw a card, sheet or toggle on a drawn spring, tune how it feels, then copy the motion as CSS or JavaScript.",
     "description": "Spring Lab is a free browser tool for tuning spring animations by feel. You grab a real interface piece, pull it, let go and adjust stiffness, damping and mass until the motion is right. The movement and curve use the exact solution of the spring equation, and the copied CSS is sampled from it.",
     "highlights": [

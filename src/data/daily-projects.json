@@ -1,5 +1,31 @@
 [
   {
+    "slug": "stream-chop",
+    "type": "app",
+    "title": "Stream Chop",
+    "searchLabel": "SSE stream parser tester",
+    "summary": "Cuts a streamed AI reply in the wrong places and shows which parser survives. Free and MIT-licensed.",
+    "description": "Stream Chop is a free tool for frontend developers who show streamed AI replies. The network can cut a reply anywhere, even inside a JSON object or an emoji, and a local server rarely shows it. The page makes those cuts on purpose and runs a naive parser next to a careful one. One file brings the same cuts to your own app.",
+    "highlights": [
+      "Cuts inside a JSON object or an emoji, one byte at a time, or at random from a seed you can replay.",
+      "Shows what each parser received before and after every cut.",
+      "Can stall the reply or cut the connection, to see what a user would be left with.",
+      "The helper is one TypeScript file with no imports, and it changes where the bytes are cut, not the bytes."
+    ],
+    "demo": "https://stream-chop.sahilsiddiqui.xyz",
+    "repo": "https://github.com/funnyBonesWare/stream-chop",
+    "date": "2026-12-29",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Streaming",
+      "Testing"
+    ],
+    "color": "#00A88F",
+    "imageAlt": "Stream Chop showing a red cut inside a JSON object: the naive parser lost 19 of 19 messages, the careful parser kept the whole reply.",
+    "featured": false
+  },
+  {
     "slug": "why-no-click",
     "type": "app",
     "title": "Why No Click",
